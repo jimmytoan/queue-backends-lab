@@ -1,0 +1,2 @@
+17:46:10 pilot: 57 cells, 0 already done, 57 to run
+17:46:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"saturation","started":"2026-12-01T17:29:10.775Z","pid":27243}

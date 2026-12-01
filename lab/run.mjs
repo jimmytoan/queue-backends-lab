@@ -10,6 +10,7 @@ export const MATRIX = {
     pg18: ALL_SCEN, pg19: ALL_SCEN, redis: ALL_SCEN, kafka: ALL_SCEN,
     'pg18-tx': ['steady', 'slow', 'drain-w16', 'ceiling', 'kill', 'crash'],
     'pg18-notify': ['steady', 'burst', 'ceiling'],
+    'pg18-draft': ['kill'],
     valkey: ['steady', 'ceiling', 'crash'],
     'redis-default': ['crash'],
 };

@@ -13,6 +13,7 @@ export const CONTESTANTS = {
     pg18: { kind: 'pg', image: IMAGES.pg18, variant: { mode: 'lease', wake: 'poll' }, label: 'PostgreSQL 18.7, SKIP LOCKED, lease, 100 ms poll' },
     pg19: { kind: 'pg', image: IMAGES.pg19, variant: { mode: 'lease', wake: 'poll' }, label: 'PostgreSQL 19.0, SKIP LOCKED, lease, 100 ms poll' },
     'pg18-tx': { kind: 'pg', image: IMAGES.pg18, variant: { mode: 'tx', wake: 'poll' }, label: 'PostgreSQL 18.7, SKIP LOCKED, lock held for the whole job' },
+    'pg18-draft': { kind: 'pg', image: IMAGES.pg18, variant: { mode: 'draft', wake: 'poll' }, label: "PostgreSQL 18.7, the blog draft's claim (status running, no timeout)" },
     'pg18-notify': { kind: 'pg', image: IMAGES.pg18, variant: { mode: 'lease', wake: 'notify' }, label: 'PostgreSQL 18.7, SKIP LOCKED, lease, LISTEN/NOTIFY wake-up' },
     redis: { kind: 'redis', image: IMAGES.redis, conf: 'redis.conf', bin: 'redis-server', label: 'Redis 8.12.0 streams, AOF everysec' },
     'redis-default': { kind: 'redis', image: IMAGES.redis, conf: 'redis-default.conf', bin: 'redis-server', label: 'Redis 8.12.0 streams, image defaults (no AOF)' },

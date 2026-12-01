@@ -2,7 +2,7 @@
 // Two worker styles, both common in the wild:
 //   lease  claim in its own short transaction by pushing run_at 30 s into the future (a visibility timeout),
 //          then delete the job in the same statement that writes the result. A crashed worker's job comes
-//          back when the lease runs out. This is the pattern in the blog draft.
+//          back when the lease runs out. This is the blog draft's claim plus the timeout the draft leaves out.
 //   tx     hold the row lock for the whole job inside one transaction. A crashed worker's transaction is
 //          rolled back by the server, so the job is available again at once. Costs one open transaction
 //          (and one connection) per running job.
@@ -21,6 +21,11 @@ create table if not exists jobs (
 create index if not exists jobs_run_at on jobs (run_at);`;
 
 const CLAIM_LEASE = `update jobs set run_at = now() + interval '${LEASE_SECONDS} seconds', attempts = attempts + 1
+  where id = (select id from jobs where run_at <= now() order by run_at limit 1 for update skip locked)
+  returning id, payload`;
+// The blog draft's literal pattern: claimed jobs are marked running with no timeout. Here that is run_at =
+// 'infinity'; nothing ever makes the job claimable again.
+const CLAIM_DRAFT = `update jobs set run_at = 'infinity', attempts = attempts + 1
   where id = (select id from jobs where run_at <= now() order by run_at limit 1 for update skip locked)
   returning id, payload`;
 const CLAIM_TX = `select id, payload from jobs where run_at <= now() order by run_at limit 1 for update skip locked`;
@@ -68,7 +73,7 @@ export async function consumers(cfg, ctx) {
             ctx.done(payload);
             return true;
         }
-        const r = await c.query(CLAIM_LEASE);
+        const r = await c.query(cfg.variant.mode === 'draft' ? CLAIM_DRAFT : CLAIM_LEASE);
         if (!r.rowCount) return false;
         const { id, payload } = r.rows[0];
         await ctx.handle(payload, (text, values) => c.query(text, values), { deleteId: id });

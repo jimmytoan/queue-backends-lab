@@ -5,7 +5,7 @@ import { readJsonl, save, median } from './util.mjs';
 const runDir = process.argv[2] || 'pilot';
 const runs = readJsonl(runDir, 'runs.jsonl').filter(r => r.ok);
 const errors = readJsonl(runDir, 'errors.jsonl');
-const ORDER = ['pg18', 'pg19', 'pg18-tx', 'pg18-notify', 'redis', 'valkey', 'redis-default', 'kafka'];
+const ORDER = ['pg18', 'pg19', 'pg18-tx', 'pg18-notify', 'pg18-draft', 'redis', 'valkey', 'redis-default', 'kafka'];
 const by = (s) => ORDER.map(c => [c, runs.filter(r => r.contestant === c && r.scenario === s)]).filter(([, rs]) => rs.length);
 const med = (rs, f) => { const v = rs.map(f).filter(x => x != null && !Number.isNaN(x)); return v.length ? median(v) : null; };
 const fmt = x => x == null ? '–' : typeof x === 'number' ? (Math.abs(x) >= 100 ? Math.round(x).toLocaleString('en-GB') : String(Math.round(x * 10) / 10)) : String(x);
