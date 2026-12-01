@@ -1,0 +1,255 @@
+{
+ "cell": "kafka__steady__r1__dup",
+ "runDir": "selftest",
+ "contestant": "kafka",
+ "label": "Kafka 4.4.0, one KRaft broker, 64 partitions",
+ "scenario": "steady",
+ "rep": 1,
+ "scale": "pilot",
+ "fault": "dup",
+ "at": "2026-12-01T17:36:39.066Z",
+ "ok": true,
+ "timedOut": false,
+ "stall": {
+  "maxLoopGapMs": 1091,
+  "wallSkewMs": -1,
+  "suspect": false
+ },
+ "wallSec": 20,
+ "config": {
+  "work": "fast",
+  "procs": 4,
+  "concurrency": 4,
+  "workers": 16,
+  "preload": 0,
+  "schedule": [
+   {
+    "rate": 200,
+    "sec": 10
+   }
+  ]
+ },
+ "timeline": {
+  "setupMs": 3423,
+  "kafkaGroupStableMs": 4072,
+  "workersStartMs": 4475,
+  "producerToDrainedMs": 63
+ },
+ "audit": {
+  "produced": 1999,
+  "failedEnqueue": 0,
+  "completed": 1999,
+  "lost": 0,
+  "lostIds": [],
+  "wrongResult": 0,
+  "wrongIds": [],
+  "phantom": 0,
+  "enqueuedDespiteError": 0,
+  "duplicates": {
+   "jobs": 20,
+   "extraExecutions": 20,
+   "failure": 0,
+   "timeout": 0,
+   "unexplained": 20,
+   "unexplainedIds": [
+    13,
+    113,
+    213,
+    813,
+    913,
+    1013,
+    1313,
+    1413,
+    313,
+    713,
+    413,
+    513,
+    1113,
+    1213,
+    1713,
+    613,
+    1813,
+    1513,
+    1913,
+    1613
+   ]
+  },
+  "redeliveredJobs": 0,
+  "extraDeliveries": 0,
+  "failures": [],
+  "latencyMs": {
+   "n": 1999,
+   "mean": 32.95,
+   "p50": 13.94,
+   "p90": 26.12,
+   "p99": 481.18,
+   "p999": 592.48,
+   "max": 594.89
+  },
+  "clean": false,
+  "selfTest": {
+   "dropped": 0,
+   "forcedDup": 20
+  }
+ },
+ "throughput": {
+  "steps": [
+   {
+    "offered": 200,
+    "sec": 10,
+    "enqueuedPerSec": 200,
+    "behind": 1,
+    "completedPerSec": 200,
+    "enqP50": 6.33,
+    "enqP99": 448.39,
+    "e2eP50": 13.94,
+    "e2eP99": 481.18,
+    "e2eMax": 594.89
+   }
+  ],
+  "enqueueErrors": 0
+ },
+ "resources": {
+  "workers": {
+   "cpuPctMean": 10.51,
+   "cpuPctP90": 15.69,
+   "cpuPctMax": 15.69,
+   "memMiBMax": 83.83,
+   "samples": 3
+  },
+  "broker": {
+   "cpuPctMean": 56.22,
+   "cpuPctP90": 111.6,
+   "cpuPctMax": 111.6,
+   "memMiBMax": 1563.65,
+   "samples": 3
+  },
+  "appdb": {
+   "cpuPctMean": 2.43,
+   "cpuPctP90": 3.72,
+   "cpuPctMax": 3.72,
+   "memMiBMax": 76.77,
+   "samples": 3
+  },
+  "producer": {
+   "cpuPctMean": 5.95,
+   "cpuPctP90": 6.88,
+   "cpuPctMax": 6.88,
+   "memMiBMax": 21.36,
+   "samples": 2
+  }
+ },
+ "disk": {
+  "start": 804,
+  "peak": 2572,
+  "end": 2588,
+  "appdbEnd": 40604
+ },
+ "queueEnd": {
+  "queueBytes": 1957888,
+  "dataKb": 2588
+ },
+ "workerErrors": 0,
+ "lastErrors": [],
+ "notes": [],
+ "host": {
+  "before": {
+   "at": "2026-12-01T17:36:18.731Z",
+   "loadavg": [
+    8.92,
+    6.44,
+    5.18
+   ],
+   "otherContainers": [
+    "soaklab-app-tanstack",
+    "rustport-api-cand-1",
+    "rp-dev-C-54dc",
+    "rustport-api-py-1",
+    "soaklab-upstream",
+    "soaklab-pg",
+    "rustport-worker-1",
+    "rustport-cache-1",
+    "rustport-db-1"
+   ]
+  },
+  "after": {
+   "at": "2026-12-01T17:36:39.083Z",
+   "loadavg": [
+    7.12,
+    6.18,
+    5.12
+   ],
+   "otherContainers": [
+    "soaklab-app-tanstack",
+    "rp-dev-C-54dc",
+    "rustport-api-py-1",
+    "soaklab-upstream",
+    "soaklab-pg",
+    "rustport-cache-1",
+    "rustport-db-1"
+   ]
+  }
+ },
+ "series": [
+  {
+   "sec": 0,
+   "n": 199,
+   "p50": 94.88,
+   "p99": 592.48
+  },
+  {
+   "sec": 1,
+   "n": 200,
+   "p50": 15.33,
+   "p99": 174.07
+  },
+  {
+   "sec": 2,
+   "n": 200,
+   "p50": 13.42,
+   "p99": 23.7
+  },
+  {
+   "sec": 3,
+   "n": 200,
+   "p50": 13.51,
+   "p99": 25.72
+  },
+  {
+   "sec": 4,
+   "n": 200,
+   "p50": 14.06,
+   "p99": 35.08
+  },
+  {
+   "sec": 5,
+   "n": 200,
+   "p50": 14.64,
+   "p99": 30.18
+  },
+  {
+   "sec": 6,
+   "n": 200,
+   "p50": 13.79,
+   "p99": 30.6
+  },
+  {
+   "sec": 7,
+   "n": 200,
+   "p50": 12.85,
+   "p99": 23.15
+  },
+  {
+   "sec": 8,
+   "n": 200,
+   "p50": 12.98,
+   "p99": 24.45
+  },
+  {
+   "sec": 9,
+   "n": 200,
+   "p50": 12.42,
+   "p99": 22.33
+  }
+ ]
+}

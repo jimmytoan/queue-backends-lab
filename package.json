@@ -1,0 +1,16 @@
+{
+  "name": "queue-backends-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "selftest": "node lab/selftest.mjs",
+    "pilot": "node lab/run.mjs pilot",
+    "full": "node lab/run.mjs full",
+    "report": "node lab/report.mjs"
+  },
+  "dependencies": {
+    "@confluentinc/kafka-javascript": "1.11.0",
+    "pg": "8.23.1",
+    "redis": "6.3.1"
+  }
+}

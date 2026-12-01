@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+tmp/
+results/*/ledger/
+*.log
+.DS_Store

@@ -1,0 +1,73 @@
+17:24:31 PASS A1 lost jobs found exactly (lost=7,8)
+17:24:31 PASS A2 wrong result found
+17:24:31 PASS A3 phantom result found
+17:24:31 PASS A4 duplicate with no failure is unexplained
+17:24:31 PASS A5 late redelivery classified as timeout
+17:24:31 PASS A6 job in flight on killed worker counted and redelivered
+17:24:31 PASS A7 audit not clean
+17:24:31 PASS A8 duplicate across a failure is explained
+17:24:31 cell pg18__steady__r1: starting
+17:24:44 cell pg18__steady__r1: done in 14s, produced 1999, lost 0, dup 0 (unexplained 0), p99 89.67 ms
+17:24:44 PASS B pg18 correct worker: every job done once, audit clean (produced=1999 completed=1999 dup=0)
+17:24:44 cell pg18__steady__r1__lossy: starting
+17:26:28 cell pg18__steady__r1__lossy: done in 104s, produced 1999, lost 20, dup 0 (unexplained 0), p99 83.81 ms
+17:26:28 PASS B pg18 lossy worker caught job by job (dropped=20 lost=20)
+17:26:28 cell pg18__steady__r1__dup: starting
+17:26:43 cell pg18__steady__r1__dup: done in 14s, produced 1999, lost 0, dup 20 (unexplained 20), p99 87.93 ms
+17:26:43 PASS B pg18 duplicating worker caught as unexplained (forced=20 unexplained=20)
+17:26:43 cell pg18__steady__r1__corrupt: starting
+17:26:57 cell pg18__steady__r1__corrupt: done in 14s, produced 1999, lost 0, dup 0 (unexplained 0), p99 89.64 ms
+17:26:57 PASS B pg18 corrupting worker caught (wrong=20)
+17:26:57 cell pg18__kill__r1: starting
+17:27:08   SIGKILL w1
+17:27:40 cell pg18__kill__r1: done in 43s, produced 2999, lost 0, dup 0 (unexplained 0), p99 220.65 ms
+17:27:40 PASS B pg18 SIGKILL mid-job: nothing lost, extra executions explained (inflight=4 redelivered p50=29977.84 ms dupJobs=0)
+17:27:40 cell pg18-tx__steady__r1: starting
+17:27:54 cell pg18-tx__steady__r1: done in 14s, produced 1999, lost 0, dup 0 (unexplained 0), p99 85.81 ms
+17:27:54 PASS B pg18-tx correct worker: every job done once, audit clean (produced=1999 completed=1999 dup=0)
+17:27:54 cell pg18-tx__steady__r1__lossy: starting
+17:29:38 cell pg18-tx__steady__r1__lossy: done in 104s, produced 1999, lost 20, dup 0 (unexplained 0), p99 89.86 ms
+17:29:38 PASS B pg18-tx lossy worker caught job by job (dropped=20 lost=20)
+17:29:38 cell pg18-tx__steady__r1__dup: starting
+17:29:52 cell pg18-tx__steady__r1__dup: done in 14s, produced 1999, lost 0, dup 20 (unexplained 20), p99 90.7 ms
+17:29:52 PASS B pg18-tx duplicating worker caught as unexplained (forced=20 unexplained=20)
+17:29:52 cell pg18-tx__steady__r1__corrupt: starting
+17:30:06 cell pg18-tx__steady__r1__corrupt: done in 14s, produced 1999, lost 0, dup 0 (unexplained 0), p99 90.3 ms
+17:30:06 PASS B pg18-tx corrupting worker caught (wrong=20)
+17:30:06 cell pg18-tx__kill__r1: starting
+17:30:18   SIGKILL w1
+17:30:41 cell pg18-tx__kill__r1: done in 34s, produced 2999, lost 0, dup 0 (unexplained 0), p99 212.6 ms
+17:30:41 PASS B pg18-tx SIGKILL mid-job: nothing lost, extra executions explained (inflight=2 redelivered p50=43.4 ms dupJobs=0)
+17:30:41 cell redis__steady__r1: starting
+17:30:55 cell redis__steady__r1: done in 14s, produced 1999, lost 0, dup 0 (unexplained 0), p99 16.37 ms
+17:30:55 PASS B redis correct worker: every job done once, audit clean (produced=1999 completed=1999 dup=0)
+17:30:55 cell redis__steady__r1__lossy: starting
+17:32:40 cell redis__steady__r1__lossy: done in 105s, produced 1999, lost 20, dup 0 (unexplained 0), p99 16.21 ms
+17:32:40 PASS B redis lossy worker caught job by job (dropped=20 lost=20)
+17:32:40 cell redis__steady__r1__dup: starting
+17:32:55 cell redis__steady__r1__dup: done in 15s, produced 1999, lost 0, dup 20 (unexplained 20), p99 22.57 ms
+17:32:55 PASS B redis duplicating worker caught as unexplained (forced=20 unexplained=20)
+17:32:56 cell redis__steady__r1__corrupt: starting
+17:33:10 cell redis__steady__r1__corrupt: done in 15s, produced 1999, lost 0, dup 0 (unexplained 0), p99 15.74 ms
+17:33:10 PASS B redis corrupting worker caught (wrong=20)
+17:33:10 cell redis__kill__r1: starting
+17:33:23   SIGKILL w1
+17:33:58 cell redis__kill__r1: done in 47s, produced 2999, lost 0, dup 0 (unexplained 0), p99 240.2 ms
+17:33:58 PASS B redis SIGKILL mid-job: nothing lost, extra executions explained (inflight=2 redelivered p50=30160.53 ms dupJobs=0)
+17:33:58 cell kafka__steady__r1: starting
+17:34:22 cell kafka__steady__r1: done in 23s, produced 1999, lost 0, dup 0 (unexplained 0), p99 469.86 ms
+17:34:22 PASS B kafka correct worker: every job done once, audit clean (produced=1999 completed=1999 dup=0)
+17:34:22 cell kafka__steady__r1__lossy: starting
+17:36:18 cell kafka__steady__r1__lossy: done in 116s, produced 1999, lost 20, dup 0 (unexplained 0), p99 521.98 ms
+17:36:18 PASS B kafka lossy worker caught job by job (dropped=20 lost=20)
+17:36:18 cell kafka__steady__r1__dup: starting
+17:36:39 cell kafka__steady__r1__dup: done in 20s, produced 1999, lost 0, dup 20 (unexplained 20), p99 481.18 ms
+17:36:39 PASS B kafka duplicating worker caught as unexplained (forced=20 unexplained=20)
+17:36:39 cell kafka__steady__r1__corrupt: starting
+17:37:01 cell kafka__steady__r1__corrupt: done in 22s, produced 1999, lost 0, dup 0 (unexplained 0), p99 512.38 ms
+17:37:01 PASS B kafka corrupting worker caught (wrong=20)
+17:37:01 cell kafka__kill__r1: starting
+17:37:22   SIGKILL w1
+17:38:34 cell kafka__kill__r1: done in 92s, produced 2999, lost 0, dup 43 (unexplained 0), p99 58756.49 ms
+17:38:34 PASS B kafka SIGKILL mid-job: nothing lost, extra executions explained (inflight=1 redelivered p50=49119.16 ms dupJobs=43)
+17:38:34 28/28 checks pass

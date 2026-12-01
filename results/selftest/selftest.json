@@ -1,0 +1,147 @@
+{
+ "at": "2026-12-01T17:38:34.192Z",
+ "passed": 28,
+ "total": 28,
+ "checks": [
+  {
+   "name": "A1 lost jobs found exactly",
+   "ok": true,
+   "detail": "lost=7,8"
+  },
+  {
+   "name": "A2 wrong result found",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A3 phantom result found",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A4 duplicate with no failure is unexplained",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A5 late redelivery classified as timeout",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A6 job in flight on killed worker counted and redelivered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A7 audit not clean",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A8 duplicate across a failure is explained",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B pg18 correct worker: every job done once, audit clean",
+   "ok": true,
+   "detail": "produced=1999 completed=1999 dup=0"
+  },
+  {
+   "name": "B pg18 lossy worker caught job by job",
+   "ok": true,
+   "detail": "dropped=20 lost=20"
+  },
+  {
+   "name": "B pg18 duplicating worker caught as unexplained",
+   "ok": true,
+   "detail": "forced=20 unexplained=20"
+  },
+  {
+   "name": "B pg18 corrupting worker caught",
+   "ok": true,
+   "detail": "wrong=20"
+  },
+  {
+   "name": "B pg18 SIGKILL mid-job: nothing lost, extra executions explained",
+   "ok": true,
+   "detail": "inflight=4 redelivered p50=29977.84 ms dupJobs=0"
+  },
+  {
+   "name": "B pg18-tx correct worker: every job done once, audit clean",
+   "ok": true,
+   "detail": "produced=1999 completed=1999 dup=0"
+  },
+  {
+   "name": "B pg18-tx lossy worker caught job by job",
+   "ok": true,
+   "detail": "dropped=20 lost=20"
+  },
+  {
+   "name": "B pg18-tx duplicating worker caught as unexplained",
+   "ok": true,
+   "detail": "forced=20 unexplained=20"
+  },
+  {
+   "name": "B pg18-tx corrupting worker caught",
+   "ok": true,
+   "detail": "wrong=20"
+  },
+  {
+   "name": "B pg18-tx SIGKILL mid-job: nothing lost, extra executions explained",
+   "ok": true,
+   "detail": "inflight=2 redelivered p50=43.4 ms dupJobs=0"
+  },
+  {
+   "name": "B redis correct worker: every job done once, audit clean",
+   "ok": true,
+   "detail": "produced=1999 completed=1999 dup=0"
+  },
+  {
+   "name": "B redis lossy worker caught job by job",
+   "ok": true,
+   "detail": "dropped=20 lost=20"
+  },
+  {
+   "name": "B redis duplicating worker caught as unexplained",
+   "ok": true,
+   "detail": "forced=20 unexplained=20"
+  },
+  {
+   "name": "B redis corrupting worker caught",
+   "ok": true,
+   "detail": "wrong=20"
+  },
+  {
+   "name": "B redis SIGKILL mid-job: nothing lost, extra executions explained",
+   "ok": true,
+   "detail": "inflight=2 redelivered p50=30160.53 ms dupJobs=0"
+  },
+  {
+   "name": "B kafka correct worker: every job done once, audit clean",
+   "ok": true,
+   "detail": "produced=1999 completed=1999 dup=0"
+  },
+  {
+   "name": "B kafka lossy worker caught job by job",
+   "ok": true,
+   "detail": "dropped=20 lost=20"
+  },
+  {
+   "name": "B kafka duplicating worker caught as unexplained",
+   "ok": true,
+   "detail": "forced=20 unexplained=20"
+  },
+  {
+   "name": "B kafka corrupting worker caught",
+   "ok": true,
+   "detail": "wrong=20"
+  },
+  {
+   "name": "B kafka SIGKILL mid-job: nothing lost, extra executions explained",
+   "ok": true,
+   "detail": "inflight=1 redelivered p50=49119.16 ms dupJobs=43"
+  }
+ ]
+}

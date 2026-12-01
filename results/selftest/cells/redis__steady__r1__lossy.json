@@ -1,0 +1,266 @@
+{
+ "cell": "redis__steady__r1__lossy",
+ "runDir": "selftest",
+ "contestant": "redis",
+ "label": "Redis 8.12.0 streams, AOF everysec",
+ "scenario": "steady",
+ "rep": 1,
+ "scale": "pilot",
+ "fault": "lossy",
+ "at": "2026-12-01T17:32:40.392Z",
+ "ok": false,
+ "timedOut": true,
+ "stall": {
+  "maxLoopGapMs": 1203,
+  "wallSkewMs": -1,
+  "suspect": false
+ },
+ "wallSec": 105,
+ "config": {
+  "work": "fast",
+  "procs": 4,
+  "concurrency": 4,
+  "workers": 16,
+  "preload": 0,
+  "schedule": [
+   {
+    "rate": 200,
+    "sec": 10
+   }
+  ]
+ },
+ "timeline": {
+  "setupMs": 1003,
+  "workersStartMs": 421,
+  "producerToDrainedMs": 90068
+ },
+ "audit": {
+  "produced": 1999,
+  "failedEnqueue": 0,
+  "completed": 1979,
+  "lost": 20,
+  "lostIds": [
+   7,
+   107,
+   207,
+   307,
+   407,
+   507,
+   607,
+   707,
+   807,
+   907,
+   1007,
+   1107,
+   1207,
+   1307,
+   1407,
+   1507,
+   1607,
+   1707,
+   1807,
+   1907
+  ],
+  "wrongResult": 0,
+  "wrongIds": [],
+  "phantom": 0,
+  "enqueuedDespiteError": 0,
+  "duplicates": {
+   "jobs": 0,
+   "extraExecutions": 0,
+   "failure": 0,
+   "timeout": 0,
+   "unexplained": 0,
+   "unexplainedIds": []
+  },
+  "redeliveredJobs": 0,
+  "extraDeliveries": 0,
+  "failures": [],
+  "latencyMs": {
+   "n": 1979,
+   "mean": 5.95,
+   "p50": 5.33,
+   "p90": 9.85,
+   "p99": 16.21,
+   "p999": 23.67,
+   "max": 25.78
+  },
+  "clean": false,
+  "selfTest": {
+   "dropped": 20,
+   "forcedDup": 0
+  }
+ },
+ "throughput": {
+  "steps": [
+   {
+    "offered": 200,
+    "sec": 10,
+    "enqueuedPerSec": 200,
+    "behind": 1,
+    "completedPerSec": 198,
+    "enqP50": 0.22,
+    "enqP99": 0.96,
+    "e2eP50": 5.33,
+    "e2eP99": 16.21,
+    "e2eMax": 25.78
+   }
+  ],
+  "enqueueErrors": 0
+ },
+ "resources": {
+  "producer": {
+   "cpuPctMean": 5.98,
+   "cpuPctP90": 6.47,
+   "cpuPctMax": 6.47,
+   "memMiBMax": 66.71,
+   "samples": 2
+  },
+  "workers": {
+   "cpuPctMean": 1.72,
+   "cpuPctP90": 2.43,
+   "cpuPctMax": 14.19,
+   "memMiBMax": 369.58,
+   "samples": 27
+  },
+  "broker": {
+   "cpuPctMean": 0.38,
+   "cpuPctP90": 0.24,
+   "cpuPctMax": 3.1,
+   "memMiBMax": 12.38,
+   "samples": 27
+  },
+  "appdb": {
+   "cpuPctMean": 0.8,
+   "cpuPctP90": 2.29,
+   "cpuPctMax": 3.96,
+   "memMiBMax": 70.18,
+   "samples": 27
+  }
+ },
+ "disk": {
+  "start": 20,
+  "peak": 1276,
+  "end": 1276,
+  "appdbEnd": 40684
+ },
+ "queueEnd": {
+  "queued": 0,
+  "pending": 0,
+  "queueBytes": 2871
+ },
+ "workerErrors": 0,
+ "lastErrors": [],
+ "notes": [
+  {
+   "type": "note",
+   "ackCommand": "XACKDEL"
+  },
+  {
+   "type": "note",
+   "ackCommand": "XACKDEL"
+  },
+  {
+   "type": "note",
+   "ackCommand": "XACKDEL"
+  },
+  {
+   "type": "note",
+   "ackCommand": "XACKDEL"
+  }
+ ],
+ "host": {
+  "before": {
+   "at": "2026-12-01T17:30:55.758Z",
+   "loadavg": [
+    2.78,
+    3.63,
+    4.11
+   ],
+   "otherContainers": [
+    "soaklab-app-next",
+    "soaklab-upstream",
+    "soaklab-pg",
+    "rustport-cache-1",
+    "rustport-db-1"
+   ]
+  },
+  "after": {
+   "at": "2026-12-01T17:32:40.406Z",
+   "loadavg": [
+    5.26,
+    4.11,
+    4.23
+   ],
+   "otherContainers": [
+    "soaklab-app-next",
+    "soaklab-upstream",
+    "soaklab-pg",
+    "rustport-cache-1",
+    "rustport-db-1"
+   ]
+  }
+ },
+ "series": [
+  {
+   "sec": 0,
+   "n": 197,
+   "p50": 5.24,
+   "p99": 17.04
+  },
+  {
+   "sec": 1,
+   "n": 198,
+   "p50": 5.39,
+   "p99": 23.59
+  },
+  {
+   "sec": 2,
+   "n": 198,
+   "p50": 5.41,
+   "p99": 17.12
+  },
+  {
+   "sec": 3,
+   "n": 198,
+   "p50": 5.42,
+   "p99": 18.79
+  },
+  {
+   "sec": 4,
+   "n": 198,
+   "p50": 5.45,
+   "p99": 19.66
+  },
+  {
+   "sec": 5,
+   "n": 198,
+   "p50": 5.15,
+   "p99": 17.75
+  },
+  {
+   "sec": 6,
+   "n": 198,
+   "p50": 5.29,
+   "p99": 17.44
+  },
+  {
+   "sec": 7,
+   "n": 198,
+   "p50": 5.31,
+   "p99": 15.83
+  },
+  {
+   "sec": 8,
+   "n": 198,
+   "p50": 5.41,
+   "p99": 13.84
+  },
+  {
+   "sec": 9,
+   "n": 198,
+   "p50": 4.83,
+   "p99": 14.02
+  }
+ ]
+}

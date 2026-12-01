@@ -1,0 +1,29 @@
+{
+ "postgres": {
+  "containers": 1,
+  "configLines": 8,
+  "queueCodeLines": 85,
+  "clientLibraries": [
+   "pg"
+  ],
+  "note": "Same server as the app data; config lines are the shared Postgres settings, not queue-specific."
+ },
+ "redis": {
+  "containers": 2,
+  "configLines": 4,
+  "queueCodeLines": 69,
+  "clientLibraries": [
+   "redis",
+   "pg"
+  ]
+ },
+ "kafka": {
+  "containers": 2,
+  "configLines": 14,
+  "queueCodeLines": 34,
+  "clientLibraries": [
+   "@confluentinc/kafka-javascript (native librdkafka)",
+   "pg"
+  ]
+ }
+}

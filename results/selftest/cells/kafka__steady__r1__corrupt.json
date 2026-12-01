@@ -1,0 +1,254 @@
+{
+ "cell": "kafka__steady__r1__corrupt",
+ "runDir": "selftest",
+ "contestant": "kafka",
+ "label": "Kafka 4.4.0, one KRaft broker, 64 partitions",
+ "scenario": "steady",
+ "rep": 1,
+ "scale": "pilot",
+ "fault": "corrupt",
+ "at": "2026-12-01T17:37:01.525Z",
+ "ok": true,
+ "timedOut": false,
+ "stall": {
+  "maxLoopGapMs": 1227,
+  "wallSkewMs": -1,
+  "suspect": false
+ },
+ "wallSec": 22,
+ "config": {
+  "work": "fast",
+  "procs": 4,
+  "concurrency": 4,
+  "workers": 16,
+  "preload": 0,
+  "schedule": [
+   {
+    "rate": 200,
+    "sec": 10
+   }
+  ]
+ },
+ "timeline": {
+  "setupMs": 3410,
+  "kafkaGroupStableMs": 5765,
+  "workersStartMs": 6204,
+  "producerToDrainedMs": 57
+ },
+ "audit": {
+  "produced": 1999,
+  "failedEnqueue": 0,
+  "completed": 1999,
+  "lost": 0,
+  "lostIds": [],
+  "wrongResult": 20,
+  "wrongIds": [
+   21,
+   221,
+   321,
+   921,
+   421,
+   121,
+   1021,
+   521,
+   821,
+   621,
+   721,
+   1221,
+   1121,
+   1321,
+   1521,
+   1421,
+   1621,
+   1721,
+   1821,
+   1921
+  ],
+  "phantom": 0,
+  "enqueuedDespiteError": 0,
+  "duplicates": {
+   "jobs": 0,
+   "extraExecutions": 0,
+   "failure": 0,
+   "timeout": 0,
+   "unexplained": 0,
+   "unexplainedIds": []
+  },
+  "redeliveredJobs": 0,
+  "extraDeliveries": 0,
+  "failures": [],
+  "latencyMs": {
+   "n": 1999,
+   "mean": 33.73,
+   "p50": 14.33,
+   "p90": 27.21,
+   "p99": 512.38,
+   "p999": 620.98,
+   "max": 649.61
+  },
+  "clean": false,
+  "selfTest": {
+   "dropped": 0,
+   "forcedDup": 0
+  }
+ },
+ "throughput": {
+  "steps": [
+   {
+    "offered": 200,
+    "sec": 10,
+    "enqueuedPerSec": 200,
+    "behind": 1,
+    "completedPerSec": 200,
+    "enqP50": 6.39,
+    "enqP99": 463.61,
+    "e2eP50": 14.33,
+    "e2eP99": 512.38,
+    "e2eMax": 649.61
+   }
+  ],
+  "enqueueErrors": 0
+ },
+ "resources": {
+  "workers": {
+   "cpuPctMean": 12.22,
+   "cpuPctP90": 22.96,
+   "cpuPctMax": 22.96,
+   "memMiBMax": 83.43,
+   "samples": 3
+  },
+  "broker": {
+   "cpuPctMean": 32.05,
+   "cpuPctP90": 55.07,
+   "cpuPctMax": 55.07,
+   "memMiBMax": 1470.46,
+   "samples": 3
+  },
+  "appdb": {
+   "cpuPctMean": 2.98,
+   "cpuPctP90": 6.23,
+   "cpuPctMax": 6.23,
+   "memMiBMax": 80.25,
+   "samples": 3
+  },
+  "producer": {
+   "cpuPctMean": 6.87,
+   "cpuPctP90": 7.41,
+   "cpuPctMax": 7.41,
+   "memMiBMax": 20.48,
+   "samples": 2
+  }
+ },
+ "disk": {
+  "start": 812,
+  "peak": 2592,
+  "end": 2592,
+  "appdbEnd": 40580
+ },
+ "queueEnd": {
+  "queueBytes": 1961984,
+  "dataKb": 2592
+ },
+ "workerErrors": 0,
+ "lastErrors": [],
+ "notes": [],
+ "host": {
+  "before": {
+   "at": "2026-12-01T17:36:39.410Z",
+   "loadavg": [
+    7.12,
+    6.18,
+    5.12
+   ],
+   "otherContainers": [
+    "soaklab-app-tanstack",
+    "rp-dev-C-54dc",
+    "rustport-api-py-1",
+    "soaklab-upstream",
+    "soaklab-pg",
+    "rustport-cache-1",
+    "rustport-db-1"
+   ]
+  },
+  "after": {
+   "at": "2026-12-01T17:37:01.551Z",
+   "loadavg": [
+    7.54,
+    6.34,
+    5.21
+   ],
+   "otherContainers": [
+    "rustport-api-cand-1",
+    "soaklab-app-tanstack",
+    "rp-dev-C-54dc",
+    "rustport-api-py-1",
+    "soaklab-upstream",
+    "soaklab-pg",
+    "rustport-cache-1",
+    "rustport-db-1"
+   ]
+  }
+ },
+ "series": [
+  {
+   "sec": 0,
+   "n": 199,
+   "p50": 145.51,
+   "p99": 620.98
+  },
+  {
+   "sec": 1,
+   "n": 200,
+   "p50": 14.28,
+   "p99": 33.05
+  },
+  {
+   "sec": 2,
+   "n": 200,
+   "p50": 13.85,
+   "p99": 23.61
+  },
+  {
+   "sec": 3,
+   "n": 200,
+   "p50": 15.31,
+   "p99": 30.71
+  },
+  {
+   "sec": 4,
+   "n": 200,
+   "p50": 18.55,
+   "p99": 54.23
+  },
+  {
+   "sec": 5,
+   "n": 200,
+   "p50": 13.4,
+   "p99": 25.59
+  },
+  {
+   "sec": 6,
+   "n": 200,
+   "p50": 12.99,
+   "p99": 29.28
+  },
+  {
+   "sec": 7,
+   "n": 200,
+   "p50": 12.94,
+   "p99": 23.75
+  },
+  {
+   "sec": 8,
+   "n": 200,
+   "p50": 13,
+   "p99": 25.34
+  },
+  {
+   "sec": 9,
+   "n": 200,
+   "p50": 12.76,
+   "p99": 22.2
+  }
+ ]
+}
