@@ -1,0 +1,350 @@
+{
+ "cell": "redis-default__crash__r1",
+ "runDir": "pilot",
+ "contestant": "redis-default",
+ "label": "Redis 8.12.0 streams, image defaults (no AOF)",
+ "scenario": "crash",
+ "rep": 1,
+ "scale": "pilot",
+ "fault": null,
+ "at": "2026-12-02T00:51:55.795Z",
+ "ok": false,
+ "timedOut": true,
+ "stall": {
+  "maxLoopGapMs": 517,
+  "wallSkewMs": -1,
+  "suspect": false
+ },
+ "wallSec": 154,
+ "config": {
+  "work": "medium",
+  "procs": 4,
+  "concurrency": 4,
+  "workers": 16,
+  "preload": 0,
+  "schedule": [
+   {
+    "rate": 100,
+    "sec": 60
+   }
+  ],
+  "crashAtSec": 20
+ },
+ "timeline": {
+  "setupMs": 929,
+  "workersStartMs": 323,
+  "producerToDrainedMs": 90453
+ },
+ "audit": {
+  "produced": 5999,
+  "failedEnqueue": 0,
+  "completed": 2003,
+  "lost": 3996,
+  "lostIds": [
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "wrongResult": 0,
+  "wrongIds": [],
+  "phantom": 0,
+  "enqueuedDespiteError": 0,
+  "duplicates": {
+   "jobs": 0,
+   "extraExecutions": 0,
+   "failure": 0,
+   "timeout": 0,
+   "unexplained": 0,
+   "unexplainedIds": []
+  },
+  "redeliveredJobs": 0,
+  "extraDeliveries": 0,
+  "failures": [
+   {
+    "type": "crash",
+    "startMs": 1796172582956.1536,
+    "endMs": 1796172583191.2356,
+    "inflight": 10,
+    "neverDone": 0,
+    "completedAfterMs": {
+     "n": 10,
+     "mean": 61.6,
+     "p50": 41.41,
+     "p90": 125.26,
+     "p99": 125.43,
+     "p999": 125.43,
+     "max": 125.43
+    },
+    "redeliveredAfterMs": {
+     "n": 0
+    }
+   }
+  ],
+  "latencyMs": {
+   "n": 2003,
+   "mean": 105.59,
+   "p50": 101.22,
+   "p90": 147.82,
+   "p99": 199.21,
+   "p999": 253.93,
+   "max": 266.29
+  },
+  "clean": false,
+  "selfTest": {
+   "dropped": 0,
+   "forcedDup": 0
+  }
+ },
+ "throughput": {
+  "steps": [
+   {
+    "offered": 100,
+    "sec": 60,
+    "enqueuedPerSec": 100,
+    "behind": 1,
+    "completedPerSec": 33,
+    "enqP50": 0.31,
+    "enqP99": 1.19,
+    "e2eP50": 101.22,
+    "e2eP99": 199.21,
+    "e2eMax": 266.29
+   }
+  ],
+  "enqueueErrors": 0
+ },
+ "resources": {
+  "producer": {
+   "cpuPctMean": 5.56,
+   "cpuPctP90": 6.73,
+   "cpuPctMax": 8.52,
+   "memMiBMax": 63.98,
+   "samples": 18
+  },
+  "workers": {
+   "cpuPctMean": 3.75,
+   "cpuPctP90": 15.01,
+   "cpuPctMax": 16.38,
+   "memMiBMax": 351.53,
+   "samples": 54
+  },
+  "broker": {
+   "cpuPctMean": 0.89,
+   "cpuPctP90": 2.56,
+   "cpuPctMax": 2.74,
+   "memMiBMax": 13.29,
+   "samples": 54
+  },
+  "appdb": {
+   "cpuPctMean": 1.11,
+   "cpuPctP90": 3.37,
+   "cpuPctMax": 3.73,
+   "memMiBMax": 71.69,
+   "samples": 54
+  }
+ },
+ "disk": {
+  "start": 4,
+  "peak": 4,
+  "end": 4,
+  "appdbEnd": 40836
+ },
+ "queueEnd": {
+  "error": "NOGROUP No such key 'jobs' or consumer group 'workers'"
+ },
+ "workerErrors": 4206,
+ "lastErrors": [
+  "NOGROUP No such key 'jobs' or consumer group 'workers' in XREADGROUP with GROUP option",
+  "NOGROUP No such key 'jobs' or consumer group 'workers'"
+ ],
+ "notes": [
+  {
+   "type": "note",
+   "ackCommand": "XACKDEL"
+  },
+  {
+   "type": "note",
+   "ackCommand": "XACKDEL"
+  },
+  {
+   "type": "note",
+   "ackCommand": "XACKDEL"
+  },
+  {
+   "type": "note",
+   "ackCommand": "XACKDEL"
+  }
+ ],
+ "host": {
+  "before": {
+   "at": "2026-12-02T00:49:21.499Z",
+   "loadavg": [
+    1.05,
+    1.79,
+    2.13
+   ],
+   "otherContainers": [
+    "rustport-api-py-1",
+    "rustport-cache-1",
+    "rustport-db-1"
+   ]
+  },
+  "after": {
+   "at": "2026-12-02T00:51:55.814Z",
+   "loadavg": [
+    0.9,
+    1.44,
+    1.93
+   ],
+   "otherContainers": [
+    "rustport-api-py-1",
+    "rustport-cache-1",
+    "rustport-db-1"
+   ]
+  }
+ },
+ "series": [
+  {
+   "sec": 0,
+   "n": 99,
+   "p50": 96.87,
+   "p99": 179.4
+  },
+  {
+   "sec": 1,
+   "n": 100,
+   "p50": 104.65,
+   "p99": 210.43
+  },
+  {
+   "sec": 2,
+   "n": 100,
+   "p50": 103.17,
+   "p99": 179.58
+  },
+  {
+   "sec": 3,
+   "n": 100,
+   "p50": 101.49,
+   "p99": 185.39
+  },
+  {
+   "sec": 4,
+   "n": 100,
+   "p50": 100.85,
+   "p99": 199.12
+  },
+  {
+   "sec": 5,
+   "n": 100,
+   "p50": 103.93,
+   "p99": 203.65
+  },
+  {
+   "sec": 6,
+   "n": 100,
+   "p50": 100.66,
+   "p99": 190.98
+  },
+  {
+   "sec": 7,
+   "n": 100,
+   "p50": 106.48,
+   "p99": 199.71
+  },
+  {
+   "sec": 8,
+   "n": 100,
+   "p50": 101.4,
+   "p99": 229.47
+  },
+  {
+   "sec": 9,
+   "n": 100,
+   "p50": 103.23,
+   "p99": 179.54
+  },
+  {
+   "sec": 10,
+   "n": 100,
+   "p50": 96.07,
+   "p99": 186.81
+  },
+  {
+   "sec": 11,
+   "n": 100,
+   "p50": 98.61,
+   "p99": 194.25
+  },
+  {
+   "sec": 12,
+   "n": 100,
+   "p50": 104.74,
+   "p99": 189.26
+  },
+  {
+   "sec": 13,
+   "n": 100,
+   "p50": 99.44,
+   "p99": 208.41
+  },
+  {
+   "sec": 14,
+   "n": 100,
+   "p50": 102.77,
+   "p99": 178.36
+  },
+  {
+   "sec": 15,
+   "n": 100,
+   "p50": 95.67,
+   "p99": 181.51
+  },
+  {
+   "sec": 16,
+   "n": 100,
+   "p50": 104.36,
+   "p99": 172.63
+  },
+  {
+   "sec": 17,
+   "n": 100,
+   "p50": 96.19,
+   "p99": 183.4
+  },
+  {
+   "sec": 18,
+   "n": 100,
+   "p50": 94.68,
+   "p99": 177.19
+  },
+  {
+   "sec": 19,
+   "n": 100,
+   "p50": 97.97,
+   "p99": 179.86
+  },
+  {
+   "sec": 20,
+   "n": 4,
+   "p50": 131.81,
+   "p99": 134.84
+  }
+ ]
+}

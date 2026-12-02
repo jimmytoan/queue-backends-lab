@@ -41,7 +41,7 @@ const sameSet = (a, b) => a.length === b.length && new Set([...a, ...b]).size ==
     check('A3 phantom result found', a.phantom === 1);
     check('A4 duplicate with no failure is unexplained', a.duplicates.unexplained === 1 && a.duplicates.unexplainedIds[0] === 4);
     check('A5 late redelivery classified as timeout', a.duplicates.timeout === 1);
-    check('A6 job in flight on killed worker counted and redelivered', k.failures[0].inflight === 1 && k.failures[0].neverDone === 0 && k.failures[0].redeliveredAfterMs.p50 === 30000);
+    check('A6 job in flight on killed worker counted and redelivered', k.failures[0].inflight === 1 && k.failures[0].neverDone === 0 && k.failures[0].redeliveredAfterMs.p50 === 29900);
     check('A7 audit not clean', a.clean === false);
     // A duplicate that straddles a kill is explained.
     const b = audit({ ledgerDir: dir, results, executions, events: [{ type: 'kill', worker: 'w1', startMs: 2015, endMs: 2016 }], timeoutMs: 30000 });

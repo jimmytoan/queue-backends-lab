@@ -48,12 +48,14 @@ export async function consumers(cfg, ctx) {
     let stopping = false;
     const waiters = new Set();
     const wakeAll = () => { for (const w of waiters) w(); waiters.clear(); };
+    // One notification per job, so wake one idle loop per notification (waking all of them is a thundering herd).
+    const wakeOne = () => { const w = waiters.values().next().value; if (w) { waiters.delete(w); w(); } };
     let listener = null;
     async function listen() {
         try {
             listener = new pg.Client({ connectionString: cfg.queueUrl });
             listener.on('error', () => { listener = null; setTimeout(listen, 500); });
-            listener.on('notification', wakeAll);
+            listener.on('notification', wakeOne);
             await listener.connect(); await listener.query('listen jobs');
         } catch { listener = null; if (!stopping) setTimeout(listen, 500); }
     }

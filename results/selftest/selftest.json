@@ -1,7 +1,7 @@
 {
- "at": "2026-12-01T17:38:34.192Z",
- "passed": 28,
- "total": 28,
+ "at": "2026-12-02T00:28:45.238Z",
+ "passed": 13,
+ "total": 13,
  "checks": [
   {
    "name": "A1 lost jobs found exactly",
@@ -66,82 +66,7 @@
   {
    "name": "B pg18 SIGKILL mid-job: nothing lost, extra executions explained",
    "ok": true,
-   "detail": "inflight=4 redelivered p50=29977.84 ms dupJobs=0"
-  },
-  {
-   "name": "B pg18-tx correct worker: every job done once, audit clean",
-   "ok": true,
-   "detail": "produced=1999 completed=1999 dup=0"
-  },
-  {
-   "name": "B pg18-tx lossy worker caught job by job",
-   "ok": true,
-   "detail": "dropped=20 lost=20"
-  },
-  {
-   "name": "B pg18-tx duplicating worker caught as unexplained",
-   "ok": true,
-   "detail": "forced=20 unexplained=20"
-  },
-  {
-   "name": "B pg18-tx corrupting worker caught",
-   "ok": true,
-   "detail": "wrong=20"
-  },
-  {
-   "name": "B pg18-tx SIGKILL mid-job: nothing lost, extra executions explained",
-   "ok": true,
-   "detail": "inflight=2 redelivered p50=43.4 ms dupJobs=0"
-  },
-  {
-   "name": "B redis correct worker: every job done once, audit clean",
-   "ok": true,
-   "detail": "produced=1999 completed=1999 dup=0"
-  },
-  {
-   "name": "B redis lossy worker caught job by job",
-   "ok": true,
-   "detail": "dropped=20 lost=20"
-  },
-  {
-   "name": "B redis duplicating worker caught as unexplained",
-   "ok": true,
-   "detail": "forced=20 unexplained=20"
-  },
-  {
-   "name": "B redis corrupting worker caught",
-   "ok": true,
-   "detail": "wrong=20"
-  },
-  {
-   "name": "B redis SIGKILL mid-job: nothing lost, extra executions explained",
-   "ok": true,
-   "detail": "inflight=2 redelivered p50=30160.53 ms dupJobs=0"
-  },
-  {
-   "name": "B kafka correct worker: every job done once, audit clean",
-   "ok": true,
-   "detail": "produced=1999 completed=1999 dup=0"
-  },
-  {
-   "name": "B kafka lossy worker caught job by job",
-   "ok": true,
-   "detail": "dropped=20 lost=20"
-  },
-  {
-   "name": "B kafka duplicating worker caught as unexplained",
-   "ok": true,
-   "detail": "forced=20 unexplained=20"
-  },
-  {
-   "name": "B kafka corrupting worker caught",
-   "ok": true,
-   "detail": "wrong=20"
-  },
-  {
-   "name": "B kafka SIGKILL mid-job: nothing lost, extra executions explained",
-   "ok": true,
-   "detail": "inflight=1 redelivered p50=49119.16 ms dupJobs=43"
+   "detail": "inflight=2 redelivered p50=30001.01 ms dupJobs=0"
   }
  ]
 }

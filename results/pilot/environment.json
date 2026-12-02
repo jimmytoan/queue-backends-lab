@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-02T00:28:49.886Z",
+ "host": "Darwin 25.6.0 arm64, 10 cores (Apple M5), 24 GB",
+ "docker": "29.9.3 linux/arm64",
+ "dockerVm": "8 CPUs, 8215052288 bytes",
+ "node": "v22.17.1",
+ "images": {
+  "pg18": {
+   "image": "postgres:18.7",
+   "id": "sha256:4ad5d66c7ff7413c0578fa4a54b9629b804d56ed4802b5d6cb9be5862badd461"
+  },
+  "pg19": {
+   "image": "postgres:19.0",
+   "id": "sha256:0b9282c26220c9d285240dd8bc8158c6faac4fa49ddfb76d3b335b2215239f60"
+  },
+  "redis": {
+   "image": "redis:8.12.0",
+   "id": "sha256:efb56940d0cb1eddb13f02473418fd795a084eacb390cfeec226cded5e2e22a7"
+  },
+  "valkey": {
+   "image": "valkey/valkey:9.2.0",
+   "id": "sha256:36129403877d5130633e5a71c09037d22d57e2a14099e93544522f4e7fd61f50"
+  },
+  "kafka": {
+   "image": "apache/kafka:4.4.0",
+   "id": "sha256:8e12eba3b69e43eeed26ccf9072d46f3fe38ce0c7f5ffe66d7d9b6198801f5cc"
+  },
+  "client": {
+   "image": "qlab-client:1",
+   "id": "sha256:3bfc027ff48ac126279a86215d89d984531a5035b4d030f1e219b1504aa1b557"
+  }
+ },
+ "limits": {
+  "cpus": "2",
+  "memory": "2g"
+ }
+}

@@ -7,15 +7,15 @@
  "rep": 1,
  "scale": "pilot",
  "fault": null,
- "at": "2026-12-01T17:24:44.644Z",
+ "at": "2026-12-02T00:25:51.250Z",
  "ok": true,
  "timedOut": false,
  "stall": {
-  "maxLoopGapMs": 221,
-  "wallSkewMs": -1,
+  "maxLoopGapMs": 232,
+  "wallSkewMs": 0,
   "suspect": false
  },
- "wallSec": 14,
+ "wallSec": 13,
  "config": {
   "work": "fast",
   "procs": 4,
@@ -30,9 +30,9 @@
   ]
  },
  "timeline": {
-  "setupMs": 1216,
-  "workersStartMs": 227,
-  "producerToDrainedMs": 55
+  "setupMs": 868,
+  "workersStartMs": 210,
+  "producerToDrainedMs": 45
  },
  "audit": {
   "produced": 1999,
@@ -57,12 +57,12 @@
   "failures": [],
   "latencyMs": {
    "n": 1999,
-   "mean": 24.68,
-   "p50": 18.32,
-   "p90": 54.33,
-   "p99": 89.67,
-   "p999": 98.78,
-   "max": 110.28
+   "mean": 26.52,
+   "p50": 20.86,
+   "p90": 55.75,
+   "p99": 92.07,
+   "p999": 99.56,
+   "max": 102.24
   },
   "clean": true,
   "selfTest": {
@@ -77,78 +77,74 @@
     "sec": 10,
     "enqueuedPerSec": 200,
     "behind": 1,
-    "completedPerSec": 198,
-    "enqP50": 0.4,
-    "enqP99": 1.52,
-    "e2eP50": 18.32,
-    "e2eP99": 89.67,
-    "e2eMax": 110.28
+    "completedPerSec": 200,
+    "enqP50": 0.58,
+    "enqP99": 1.91,
+    "e2eP50": 20.86,
+    "e2eP99": 92.07,
+    "e2eMax": 102.24
    }
   ],
   "enqueueErrors": 0
  },
  "resources": {
   "producer": {
-   "cpuPctMean": 6.88,
-   "cpuPctP90": 7.21,
-   "cpuPctMax": 7.21,
-   "memMiBMax": 18.85,
+   "cpuPctMean": 9.56,
+   "cpuPctP90": 9.57,
+   "cpuPctMax": 9.57,
+   "memMiBMax": 19.08,
    "samples": 2
   },
   "workers": {
-   "cpuPctMean": 9.48,
-   "cpuPctP90": 10.28,
-   "cpuPctMax": 10.28,
-   "memMiBMax": 81.17,
+   "cpuPctMean": 18.53,
+   "cpuPctP90": 20.75,
+   "cpuPctMax": 20.75,
+   "memMiBMax": 79.11,
    "samples": 2
   },
   "broker": {
-   "cpuPctMean": 10.25,
-   "cpuPctP90": 10.73,
-   "cpuPctMax": 10.73,
-   "memMiBMax": 97.04,
+   "cpuPctMean": 17.75,
+   "cpuPctP90": 18.99,
+   "cpuPctMax": 18.99,
+   "memMiBMax": 93.12,
    "samples": 2
   }
  },
  "disk": {
   "start": 40228,
-  "peak": 41044,
-  "end": 41044
+  "peak": 41004,
+  "end": 41004
  },
  "queueEnd": {
   "queued": 0,
-  "queueBytes": 368640
+  "queueBytes": 344064
  },
  "workerErrors": 0,
  "lastErrors": [],
  "notes": [],
  "host": {
   "before": {
-   "at": "2026-12-01T17:24:31.105Z",
+   "at": "2026-12-02T00:25:37.935Z",
    "loadavg": [
-    3.79,
-    3.84,
-    4.24
+    1.18,
+    1.44,
+    1.28
    ],
    "otherContainers": [
-    "soaklab-app-tanstack",
-    "soaklab-upstream",
-    "soaklab-pg",
+    "rustport-api-py-1",
     "rustport-cache-1",
     "rustport-db-1"
    ]
   },
   "after": {
-   "at": "2026-12-01T17:24:44.657Z",
+   "at": "2026-12-02T00:25:51.266Z",
    "loadavg": [
-    3.59,
-    3.8,
-    4.22
+    2.05,
+    1.62,
+    1.35
    ],
    "otherContainers": [
-    "soaklab-app-tanstack",
-    "soaklab-upstream",
-    "soaklab-pg",
+    "rustport-api-py-1",
     "rustport-cache-1",
     "rustport-db-1"
    ]
@@ -158,62 +154,62 @@
   {
    "sec": 0,
    "n": 199,
-   "p50": 13.78,
-   "p99": 78.25
+   "p50": 24.93,
+   "p99": 97.35
   },
   {
    "sec": 1,
    "n": 200,
-   "p50": 17.25,
-   "p99": 89.67
+   "p50": 22.27,
+   "p99": 94.2
   },
   {
    "sec": 2,
    "n": 200,
-   "p50": 16.17,
-   "p99": 93.3
+   "p50": 24.54,
+   "p99": 90.84
   },
   {
    "sec": 3,
    "n": 200,
-   "p50": 19.06,
-   "p99": 86.41
+   "p50": 23.38,
+   "p99": 86.24
   },
   {
    "sec": 4,
    "n": 200,
-   "p50": 20.67,
-   "p99": 92.21
+   "p50": 19.9,
+   "p99": 66.79
   },
   {
    "sec": 5,
    "n": 200,
-   "p50": 22.07,
-   "p99": 84.86
+   "p50": 18.47,
+   "p99": 66.58
   },
   {
    "sec": 6,
    "n": 200,
-   "p50": 17.69,
-   "p99": 91.98
+   "p50": 14.95,
+   "p99": 69.24
   },
   {
    "sec": 7,
    "n": 200,
-   "p50": 19.68,
-   "p99": 89.12
+   "p50": 25.64,
+   "p99": 98.14
   },
   {
    "sec": 8,
    "n": 200,
-   "p50": 14.48,
-   "p99": 66.78
+   "p50": 20.07,
+   "p99": 84.4
   },
   {
    "sec": 9,
    "n": 200,
-   "p50": 21.8,
-   "p99": 91.33
+   "p50": 19.79,
+   "p99": 90.23
   }
  ]
 }

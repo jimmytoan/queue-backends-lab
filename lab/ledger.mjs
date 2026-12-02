@@ -68,22 +68,29 @@ export function audit({ ledgerDir, results, executions, events = [], timeoutMs =
     for (const d of L.deliveries.values()) if (d.length > 1) { redeliveredJobs++; extraDeliveries += d.length - 1; }
 
     // Jobs in flight when a failure hit, and how long until they were completed by someone.
+    // Kill: a job is in flight if the killed worker took it and never acknowledged it (a dead process
+    // acknowledges nothing), and delays count from when `docker kill` returned. Crash/restart: a job is in
+    // flight if it was delivered before the failure and not acknowledged before it.
     const failures = events.map(e => {
+        const ref = e.type === 'kill' ? e.endMs : e.startMs;
         const inflight = [];
         for (const [id, d] of L.deliveries) {
-            const before = d.filter(x => x.t <= e.startMs && (e.type !== 'kill' || x.worker === e.worker));
-            if (!before.length) continue;
-            const ackedBefore = (L.acks.get(id) || []).some(k => k.t <= e.startMs);
-            if (!ackedBefore) inflight.push(id);
+            if (e.type === 'kill') {
+                if (!d.some(x => x.worker === e.worker && x.t <= ref)) continue;
+                if (!(L.acks.get(id) || []).some(k => k.worker === e.worker)) inflight.push(id);
+            } else {
+                if (!d.some(x => x.t <= ref)) continue;
+                if (!(L.acks.get(id) || []).some(k => k.t <= ref)) inflight.push(id);
+            }
         }
         const delays = [], redeliveryDelays = [];
         let neverDone = 0;
         for (const id of inflight) {
             const r = res.get(id);
             if (!r) { neverDone++; continue; }
-            if (r.done_ms > e.startMs) delays.push(r.done_ms - e.startMs);
-            const next = (L.deliveries.get(id) || []).find(x => x.t > e.startMs);
-            if (next) redeliveryDelays.push(next.t - e.startMs);
+            if (r.done_ms > ref) delays.push(r.done_ms - ref);
+            const next = (L.deliveries.get(id) || []).find(x => x.t > ref && (e.type !== 'kill' || x.worker !== e.worker));
+            if (next) redeliveryDelays.push(next.t - ref);
         }
         return { ...e, inflight: inflight.length, neverDone, completedAfterMs: stats(delays), redeliveredAfterMs: stats(redeliveryDelays) };
     });

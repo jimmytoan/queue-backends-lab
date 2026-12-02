@@ -1,0 +1,167 @@
+{
+ "cell": "kafka__drain-w4__r1",
+ "runDir": "pilot",
+ "contestant": "kafka",
+ "label": "Kafka 4.4.0, one KRaft broker, 64 partitions",
+ "scenario": "drain-w4",
+ "rep": 1,
+ "scale": "pilot",
+ "fault": null,
+ "at": "2026-12-02T00:33:03.407Z",
+ "ok": true,
+ "timedOut": false,
+ "stall": {
+  "maxLoopGapMs": 1104,
+  "wallSkewMs": 0,
+  "suspect": false
+ },
+ "wallSec": 15,
+ "config": {
+  "work": "none",
+  "procs": 4,
+  "concurrency": 1,
+  "workers": 4,
+  "preload": 50000
+ },
+ "timeline": {
+  "setupMs": 2643,
+  "kafkaGroupStableMs": 3995,
+  "workersStartMs": 4327,
+  "producerToDrainedMs": 4088
+ },
+ "audit": {
+  "produced": 50000,
+  "failedEnqueue": 0,
+  "completed": 50000,
+  "lost": 0,
+  "lostIds": [],
+  "wrongResult": 0,
+  "wrongIds": [],
+  "phantom": 0,
+  "enqueuedDespiteError": 0,
+  "duplicates": {
+   "jobs": 0,
+   "extraExecutions": 0,
+   "failure": 0,
+   "timeout": 0,
+   "unexplained": 0,
+   "unexplainedIds": []
+  },
+  "redeliveredJobs": 0,
+  "extraDeliveries": 0,
+  "failures": [],
+  "latencyMs": {
+   "n": 50000,
+   "mean": 6732.57,
+   "p50": 6774.86,
+   "p90": 8406.8,
+   "p99": 9367.34,
+   "p999": 9580.84,
+   "max": 9587.96
+  },
+  "clean": true,
+  "selfTest": {
+   "dropped": 0,
+   "forcedDup": 0
+  }
+ },
+ "throughput": {
+  "bulkEnqueuePerSec": 29804,
+  "drainPerSec": 10963,
+  "drainSec": 4.6,
+  "drainFromWorkerStartSec": 7.9
+ },
+ "resources": {
+  "workers": {
+   "cpuPctMean": 66.69,
+   "cpuPctP90": 128.1,
+   "cpuPctMax": 128.1,
+   "memMiBMax": 250.43,
+   "samples": 2
+  },
+  "broker": {
+   "cpuPctMean": 13.29,
+   "cpuPctP90": 21.99,
+   "cpuPctMax": 21.99,
+   "memMiBMax": 1481.73,
+   "samples": 2
+  },
+  "appdb": {
+   "cpuPctMean": 32.67,
+   "cpuPctP90": 60.22,
+   "cpuPctMax": 60.22,
+   "memMiBMax": 71.53,
+   "samples": 2
+  }
+ },
+ "disk": {
+  "start": 812,
+  "afterPreload": 11324,
+  "queueAfterPreload": {
+   "queueBytes": 11550720,
+   "dataKb": 11324
+  },
+  "peak": 11936,
+  "end": 11936,
+  "appdbEnd": 64332
+ },
+ "queueEnd": {
+  "queueBytes": 11550720,
+  "dataKb": 11936
+ },
+ "preloadQueue": {
+  "queueBytes": 11550720,
+  "dataKb": 11324
+ },
+ "workerErrors": 0,
+ "lastErrors": [],
+ "notes": [],
+ "host": {
+  "before": {
+   "at": "2026-12-02T00:32:48.049Z",
+   "loadavg": [
+    3.08,
+    2.54,
+    1.9
+   ],
+   "otherContainers": [
+    "rustport-api-py-1",
+    "rustport-cache-1",
+    "rustport-db-1"
+   ]
+  },
+  "after": {
+   "at": "2026-12-02T00:33:03.421Z",
+   "loadavg": [
+    3.62,
+    2.69,
+    1.96
+   ],
+   "otherContainers": [
+    "rustport-api-py-1",
+    "rustport-cache-1",
+    "rustport-db-1"
+   ]
+  }
+ },
+ "series": [
+  {
+   "sec": -7,
+   "n": 8000,
+   "p50": 7588.29,
+   "p99": 9578.06
+  },
+  {
+   "sec": -6,
+   "n": 26000,
+   "p50": 6771.19,
+   "p99": 8897.56
+  },
+  {
+   "sec": -5,
+   "n": 16000,
+   "p50": 6407.12,
+   "p99": 8397.95
+  }
+ ]
+}

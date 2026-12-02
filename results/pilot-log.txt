@@ -1,2 +1,311 @@
 17:46:10 pilot: 57 cells, 0 already done, 57 to run
 17:46:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"saturation","started":"2026-12-01T17:29:10.775Z","pid":27243}
+17:47:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"saturation","started":"2026-12-01T17:29:10.775Z","pid":27243}
+17:48:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"saturation","started":"2026-12-01T17:47:38.917Z","pid":90701}
+17:49:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"saturation","started":"2026-12-01T17:47:38.917Z","pid":90701}
+17:50:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"saturation","started":"2026-12-01T17:47:38.917Z","pid":90701}
+17:51:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"saturation","started":"2026-12-01T17:47:38.917Z","pid":90701}
+17:52:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"saturation","started":"2026-12-01T17:47:38.917Z","pid":90701}
+17:53:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"saturation","started":"2026-12-01T17:47:38.917Z","pid":90701}
+17:54:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"saturation","started":"2026-12-01T17:47:38.917Z","pid":90701}
+17:55:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"saturation","started":"2026-12-01T17:47:38.917Z","pid":90701}
+17:56:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"saturation","started":"2026-12-01T17:47:38.917Z","pid":90701}
+17:57:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T17:56:59.570Z","pid":17899}
+17:58:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T17:56:59.570Z","pid":17899}
+17:59:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T17:56:59.570Z","pid":17899}
+18:00:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T17:56:59.570Z","pid":17899}
+18:01:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T17:56:59.570Z","pid":17899}
+18:02:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T17:56:59.570Z","pid":17899}
+18:03:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:04:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:05:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:06:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:07:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:08:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:09:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:10:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:11:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:12:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:13:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:14:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:15:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:16:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:17:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:18:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:19:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:20:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:21:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:22:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:23:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:24:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:25:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:26:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:27:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:28:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:29:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:30:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:31:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:32:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:33:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:34:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:35:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:36:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:37:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:38:10 load lock held by another lab, waiting: {"lab":"B6 nextjs-tanstack-soak-lab","what":"pilot rep 1","started":"2026-12-01T18:02:49.096Z","pid":34459}
+18:39:11 cell pg18__steady__r1: starting
+18:40:15 cell pg18__steady__r1: done in 64s, produced 29999, lost 0, dup 0 (unexplained 0), p99 66.79 ms
+18:40:15 cell pg19__steady__r1: starting
+18:41:19 cell pg19__steady__r1: done in 64s, produced 29999, lost 0, dup 0 (unexplained 0), p99 65.99 ms
+18:41:19 cell redis__steady__r1: starting
+18:42:23 cell redis__steady__r1: done in 64s, produced 29998, lost 0, dup 0 (unexplained 0), p99 17.09 ms
+18:42:23 cell kafka__steady__r1: starting
+18:43:34 cell kafka__steady__r1: done in 70s, produced 29999, lost 0, dup 0 (unexplained 0), p99 82.74 ms
+18:43:34 cell pg18-tx__steady__r1: starting
+18:44:38 cell pg18-tx__steady__r1: done in 64s, produced 29999, lost 0, dup 0 (unexplained 0), p99 65.66 ms
+18:44:38 cell pg18-notify__steady__r1: starting
+18:45:43 cell pg18-notify__steady__r1: done in 64s, produced 29998, lost 0, dup 0 (unexplained 0), p99 170.75 ms
+18:45:43 cell valkey__steady__r1: starting
+18:46:49 cell valkey__steady__r1: done in 66s, produced 29999, lost 0, dup 0 (unexplained 0), p99 18.26 ms
+18:46:49 cell pg18__burst__r1: starting
+18:47:53 cell pg18__burst__r1: done in 64s, produced 38990, lost 0, dup 0 (unexplained 0), p99 80.96 ms
+18:47:53 cell pg19__burst__r1: starting
+18:48:57 cell pg19__burst__r1: done in 64s, produced 38989, lost 0, dup 0 (unexplained 0), p99 75.68 ms
+18:48:57 cell redis__burst__r1: starting
+18:50:01 cell redis__burst__r1: done in 64s, produced 38988, lost 0, dup 0 (unexplained 0), p99 49 ms
+18:50:01 cell kafka__burst__r1: starting
+18:51:12 cell kafka__burst__r1: done in 70s, produced 38991, lost 0, dup 0 (unexplained 0), p99 233.77 ms
+18:51:12 cell pg18-notify__burst__r1: starting
+18:52:16 cell pg18-notify__burst__r1: done in 64s, produced 38989, lost 0, dup 0 (unexplained 0), p99 69.42 ms
+18:52:16 cell pg18__slow__r1: starting
+18:53:23 cell pg18__slow__r1: done in 67s, produced 5999, lost 0, dup 0 (unexplained 0), p99 3030.56 ms
+18:53:23 cell pg19__slow__r1: starting
+18:54:30 cell pg19__slow__r1: done in 66s, produced 5999, lost 0, dup 0 (unexplained 0), p99 3024.73 ms
+18:54:30 cell redis__slow__r1: starting
+18:55:37 cell redis__slow__r1: done in 67s, produced 5999, lost 0, dup 0 (unexplained 0), p99 3001.07 ms
+18:55:37 cell kafka__slow__r1: starting
+18:56:56 cell kafka__slow__r1: done in 79s, produced 5999, lost 0, dup 0 (unexplained 0), p99 9991.86 ms
+18:56:56 cell pg18-tx__slow__r1: starting
+18:58:03 cell pg18-tx__slow__r1: done in 67s, produced 5999, lost 0, dup 0 (unexplained 0), p99 3033.17 ms
+18:58:03 cell pg18__drain-w1__r1: starting
+18:58:06   preloaded 50000 jobs at 48850/s
+18:58:24 cell pg18__drain-w1__r1: done in 21s, produced 50000, lost 0, dup 0 (unexplained 0), p99 16003.94 ms
+18:58:24 cell pg19__drain-w1__r1: starting
+18:58:26   preloaded 50000 jobs at 49384/s
+18:58:46 cell pg19__drain-w1__r1: done in 21s, produced 50000, lost 0, dup 0 (unexplained 0), p99 16682.55 ms
+18:58:46 cell redis__drain-w1__r1: starting
+18:58:48   preloaded 50000 jobs at 44793/s
+18:59:02 cell redis__drain-w1__r1: done in 16s, produced 50000, lost 0, dup 0 (unexplained 0), p99 10595.5 ms
+18:59:02 cell kafka__drain-w1__r1: starting
+18:59:08   preloaded 50000 jobs at 25980/s
+18:59:22 cell kafka__drain-w1__r1: done in 20s, produced 50000, lost 0, dup 0 (unexplained 0), p99 13773.67 ms
+18:59:22 cell pg18__drain-w4__r1: starting
+18:59:24   preloaded 50000 jobs at 50082/s
+18:59:35 cell pg18__drain-w4__r1: done in 13s, produced 50000, lost 0, dup 0 (unexplained 0), p99 8067.31 ms
+18:59:35 cell pg19__drain-w4__r1: starting
+18:59:37   preloaded 50000 jobs at 50917/s
+18:59:52 cell pg19__drain-w4__r1: done in 17s, produced 50000, lost 0, dup 0 (unexplained 0), p99 12434 ms
+18:59:52 cell redis__drain-w4__r1: starting
+18:59:56   preloaded 50000 jobs at 21063/s
+19:00:08 cell redis__drain-w4__r1: done in 16s, produced 50000, lost 0, dup 0 (unexplained 0), p99 8837.32 ms
+19:00:08 cell kafka__drain-w4__r1: starting
+19:00:14   preloaded 50000 jobs at 24799/s
+19:00:25 cell kafka__drain-w4__r1: done in 17s, produced 50000, lost 0, dup 0 (unexplained 0), p99 10515.49 ms
+19:00:25 cell pg18__drain-w16__r1: starting
+19:00:27   preloaded 50000 jobs at 48867/s
+19:00:35 cell pg18__drain-w16__r1: done in 10s, produced 50000, lost 0, dup 0 (unexplained 0), p99 5419.26 ms
+19:00:35 cell pg19__drain-w16__r1: starting
+19:00:37   preloaded 50000 jobs at 47708/s
+19:00:45 cell pg19__drain-w16__r1: done in 9s, produced 50000, lost 0, dup 0 (unexplained 0), p99 5169.55 ms
+19:00:45 cell redis__drain-w16__r1: starting
+19:00:47   preloaded 50000 jobs at 45117/s
+19:01:05 cell redis__drain-w16__r1: done in 20s, produced 50000, lost 0, dup 0 (unexplained 0), p99 13589.8 ms
+19:01:05 cell kafka__drain-w16__r1: starting
+19:01:10   preloaded 50000 jobs at 25606/s
+19:01:21 cell kafka__drain-w16__r1: done in 16s, produced 50000, lost 0, dup 0 (unexplained 0), p99 8461.21 ms
+19:01:21 cell pg18-tx__drain-w16__r1: starting
+19:01:23   preloaded 50000 jobs at 49381/s
+19:01:30 cell pg18-tx__drain-w16__r1: done in 10s, produced 50000, lost 0, dup 0 (unexplained 0), p99 5032.84 ms
+19:01:30 cell pg18__drain-w64__r1: starting
+19:01:32   preloaded 50000 jobs at 49581/s
+19:01:41 cell pg18__drain-w64__r1: done in 11s, produced 50000, lost 0, dup 0 (unexplained 0), p99 6309.52 ms
+19:01:41 cell pg19__drain-w64__r1: starting
+19:01:43   preloaded 50000 jobs at 42357/s
+19:01:52 cell pg19__drain-w64__r1: done in 11s, produced 50000, lost 0, dup 0 (unexplained 0), p99 5863.96 ms
+19:01:52 cell redis__drain-w64__r1: starting
+19:01:55   preloaded 50000 jobs at 48940/s
+19:02:02 cell redis__drain-w64__r1: done in 10s, produced 50000, lost 0, dup 0 (unexplained 0), p99 4042.26 ms
+19:02:02 cell kafka__drain-w64__r1: starting
+19:02:07   preloaded 50000 jobs at 27327/s
+19:02:17 cell kafka__drain-w64__r1: done in 15s, produced 50000, lost 0, dup 0 (unexplained 0), p99 7960.67 ms
+19:02:17 cell pg18__ceiling__r1: starting
+19:03:32 cell pg18__ceiling__r1: done in 75s, produced 255223, lost 0, dup 0 (unexplained 0), p99 382.53 ms
+19:03:32 cell pg19__ceiling__r1: starting
+19:04:47 cell pg19__ceiling__r1: done in 75s, produced 244954, lost 0, dup 0 (unexplained 0), p99 361.6 ms
+19:04:48 cell redis__ceiling__r1: starting
+19:06:04 cell redis__ceiling__r1: done in 76s, produced 419125, lost 0, dup 0 (unexplained 0), p99 760.66 ms
+19:06:04 cell kafka__ceiling__r1: starting
+19:07:26 cell kafka__ceiling__r1: done in 82s, produced 381611, lost 0, dup 0 (unexplained 0), p99 45.5 ms
+19:07:26 cell pg18-tx__ceiling__r1: starting
+19:08:42 cell pg18-tx__ceiling__r1: done in 75s, produced 258533, lost 0, dup 0 (unexplained 0), p99 687.13 ms
+19:08:42 cell pg18-notify__ceiling__r1: starting
+19:10:00 cell pg18-notify__ceiling__r1: done in 78s, produced 28676, lost 0, dup 0 (unexplained 0), p99 4520.11 ms
+19:10:00 cell valkey__ceiling__r1: starting
+19:11:16 cell valkey__ceiling__r1: done in 76s, produced 399036, lost 0, dup 0 (unexplained 0), p99 103.68 ms
+19:11:16 cell pg18__kill__r1: starting
+19:11:37   SIGKILL w1
+19:11:57   SIGKILL w2
+19:12:30 cell pg18__kill__r1: done in 73s, produced 5999, lost 0, dup 0 (unexplained 0), p99 213.28 ms
+19:12:30 cell pg19__kill__r1: starting
+19:12:51   SIGKILL w1
+19:13:11   SIGKILL w2
+19:13:43 cell pg19__kill__r1: done in 73s, produced 5999, lost 0, dup 0 (unexplained 0), p99 215.8 ms
+19:13:43 cell redis__kill__r1: starting
+19:14:05   SIGKILL w1
+19:14:25   SIGKILL w2
+19:14:58 cell redis__kill__r1: done in 75s, produced 5999, lost 0, dup 0 (unexplained 0), p99 200.45 ms
+19:14:58 cell kafka__kill__r1: starting
+19:15:26   SIGKILL w1
+19:15:46   SIGKILL w2
+19:17:24 cell kafka__kill__r1: done in 145s, produced 5999, lost 0, dup 115 (unexplained 0), p99 95866.01 ms
+19:17:24 cell pg18-tx__kill__r1: starting
+19:17:46   SIGKILL w1
+19:18:06   SIGKILL w2
+19:18:29 cell pg18-tx__kill__r1: done in 64s, produced 5999, lost 0, dup 0 (unexplained 0), p99 211.79 ms
+19:18:29 cell pg18__crash__r1: starting
+19:18:50   crashing broker
+19:18:50   broker back after 447 ms
+19:19:33 cell pg18__crash__r1: done in 64s, produced 5999, lost 0, dup 0 (unexplained 0), p99 444.84 ms
+19:19:33 cell pg19__crash__r1: starting
+19:19:54   crashing broker
+19:19:55   broker back after 446 ms
+19:20:37 cell pg19__crash__r1: done in 63s, produced 5999, lost 0, dup 0 (unexplained 0), p99 402.78 ms
+19:20:37 cell redis__crash__r1: starting
+19:20:58   crashing broker
+19:20:59   broker back after 350 ms
+19:21:41 cell redis__crash__r1: done in 64s, produced 5999, lost 0, dup 0 (unexplained 0), p99 368.73 ms
+19:21:41 cell kafka__crash__r1: starting
+19:22:08   crashing broker
+19:22:20   broker back after 11576 ms
+19:22:57 cell kafka__crash__r1: done in 76s, produced 5999, lost 0, dup 0 (unexplained 0), p99 14425.47 ms
+19:22:57 cell pg18-tx__crash__r1: starting
+19:23:18   crashing broker
+19:23:18   broker back after 522 ms
+19:24:00 cell pg18-tx__crash__r1: done in 63s, produced 5999, lost 0, dup 0 (unexplained 0), p99 469.68 ms
+19:24:00 cell valkey__crash__r1: starting
+19:24:22   crashing broker
+19:24:22   broker back after 266 ms
+19:25:04 cell valkey__crash__r1: done in 64s, produced 5999, lost 0, dup 0 (unexplained 0), p99 368.85 ms
+19:25:04 cell redis-default__crash__r1: starting
+19:25:26   crashing broker
+19:25:26   broker back after 274 ms
+19:27:39 cell redis-default__crash__r1: done in 154s, produced 5999, lost 3994, dup 0 (unexplained 0), p99 199.32 ms
+19:27:39 cell pg18__restart__r1: starting
+19:28:00   restarting broker
+19:28:01   broker back after 440 ms
+19:28:42 cell pg18__restart__r1: done in 63s, produced 5999, lost 0, dup 0 (unexplained 0), p99 419.89 ms
+19:28:42 cell pg19__restart__r1: starting
+19:29:04   restarting broker
+19:29:04   broker back after 440 ms
+19:29:46 cell pg19__restart__r1: done in 63s, produced 5999, lost 0, dup 0 (unexplained 0), p99 438.98 ms
+19:29:46 cell redis__restart__r1: starting
+19:30:07   restarting broker
+19:30:08   broker back after 392 ms
+19:30:50 cell redis__restart__r1: done in 64s, produced 5999, lost 0, dup 0 (unexplained 0), p99 367.92 ms
+19:30:50 cell kafka__restart__r1: starting
+19:31:17   restarting broker
+19:31:20   broker back after 2909 ms
+19:32:01 cell kafka__restart__r1: done in 70s, produced 5999, lost 0, dup 0 (unexplained 0), p99 4900.13 ms
+19:32:01 matrix finished
+00:28:49 pilot: 61 cells, 31 already done, 30 to run
+00:28:49 cell pg18-notify__steady__r1: starting
+00:29:53 cell pg18-notify__steady__r1: done in 63s, produced 29999, lost 0, dup 0 (unexplained 0), p99 17.57 ms
+00:29:53 cell pg18-notify__burst__r1: starting
+00:30:56 cell pg18-notify__burst__r1: done in 63s, produced 38990, lost 0, dup 0 (unexplained 0), p99 19.03 ms
+00:30:56 cell pg18__drain-w1__r1: starting
+00:30:58   preloaded 50000 jobs at 54172/s
+00:31:16 cell pg18__drain-w1__r1: done in 19s, produced 50000, lost 0, dup 0 (unexplained 0), p99 15175.35 ms
+00:31:16 cell pg19__drain-w1__r1: starting
+00:31:18   preloaded 50000 jobs at 53709/s
+00:31:35 cell pg19__drain-w1__r1: done in 19s, produced 50000, lost 0, dup 0 (unexplained 0), p99 15197.44 ms
+00:31:35 cell redis__drain-w1__r1: starting
+00:31:38   preloaded 50000 jobs at 51881/s
+00:31:50 cell redis__drain-w1__r1: done in 15s, produced 50000, lost 0, dup 0 (unexplained 0), p99 10243.32 ms
+00:31:50 cell kafka__drain-w1__r1: starting
+00:31:56   preloaded 50000 jobs at 25128/s
+00:32:10 cell kafka__drain-w1__r1: done in 20s, produced 50000, lost 0, dup 0 (unexplained 0), p99 13363.47 ms
+00:32:10 cell pg18__drain-w4__r1: starting
+00:32:12   preloaded 50000 jobs at 54083/s
+00:32:23 cell pg18__drain-w4__r1: done in 12s, produced 50000, lost 0, dup 0 (unexplained 0), p99 7822.66 ms
+00:32:23 cell pg19__drain-w4__r1: starting
+00:32:25   preloaded 50000 jobs at 52409/s
+00:32:36 cell pg19__drain-w4__r1: done in 12s, produced 50000, lost 0, dup 0 (unexplained 0), p99 7809.54 ms
+00:32:36 cell redis__drain-w4__r1: starting
+00:32:38   preloaded 50000 jobs at 49727/s
+00:32:48 cell redis__drain-w4__r1: done in 12s, produced 50000, lost 0, dup 0 (unexplained 0), p99 5913.07 ms
+00:32:48 cell kafka__drain-w4__r1: starting
+00:32:52   preloaded 50000 jobs at 29804/s
+00:33:03 cell kafka__drain-w4__r1: done in 15s, produced 50000, lost 0, dup 0 (unexplained 0), p99 9367.34 ms
+00:33:03 cell pg18__drain-w16__r1: starting
+00:33:05   preloaded 50000 jobs at 52187/s
+00:33:13 cell pg18__drain-w16__r1: done in 9s, produced 50000, lost 0, dup 0 (unexplained 0), p99 4915.82 ms
+00:33:13 cell pg19__drain-w16__r1: starting
+00:33:15   preloaded 50000 jobs at 52060/s
+00:33:22 cell pg19__drain-w16__r1: done in 9s, produced 50000, lost 0, dup 0 (unexplained 0), p99 4924.64 ms
+00:33:22 cell redis__drain-w16__r1: starting
+00:33:25   preloaded 50000 jobs at 47780/s
+00:33:32 cell redis__drain-w16__r1: done in 10s, produced 50000, lost 0, dup 0 (unexplained 0), p99 4034.29 ms
+00:33:32 cell kafka__drain-w16__r1: starting
+00:33:37   preloaded 50000 jobs at 28956/s
+00:33:48 cell kafka__drain-w16__r1: done in 15s, produced 50000, lost 0, dup 0 (unexplained 0), p99 9931.71 ms
+00:33:48 cell pg18-tx__drain-w16__r1: starting
+00:33:50   preloaded 50000 jobs at 53398/s
+00:33:57 cell pg18-tx__drain-w16__r1: done in 9s, produced 50000, lost 0, dup 0 (unexplained 0), p99 4824.86 ms
+00:33:57 cell pg18__drain-w64__r1: starting
+00:33:59   preloaded 50000 jobs at 52299/s
+00:34:08 cell pg18__drain-w64__r1: done in 10s, produced 50000, lost 0, dup 0 (unexplained 0), p99 5614.68 ms
+00:34:08 cell pg19__drain-w64__r1: starting
+00:34:10   preloaded 50000 jobs at 52365/s
+00:34:19 cell pg19__drain-w64__r1: done in 10s, produced 50000, lost 0, dup 0 (unexplained 0), p99 5513.29 ms
+00:34:19 cell redis__drain-w64__r1: starting
+00:34:21   preloaded 50000 jobs at 49675/s
+00:34:28 cell redis__drain-w64__r1: done in 9s, produced 50000, lost 0, dup 0 (unexplained 0), p99 3677.38 ms
+00:34:28 cell kafka__drain-w64__r1: starting
+00:34:33   preloaded 50000 jobs at 29483/s
+00:34:43 cell kafka__drain-w64__r1: done in 14s, produced 50000, lost 0, dup 0 (unexplained 0), p99 7457.13 ms
+00:34:43 cell pg18-notify__ceiling__r1: starting
+00:35:57 cell pg18-notify__ceiling__r1: done in 74s, produced 139910, lost 0, dup 0 (unexplained 0), p99 496.43 ms
+00:35:57 cell pg18__ceiling-w256__r1: starting
+00:37:10 cell pg18__ceiling-w256__r1: done in 72s, produced 108967, lost 0, dup 0 (unexplained 0), p99 10888.39 ms
+00:37:10 cell redis__ceiling-w256__r1: starting
+00:38:17 cell redis__ceiling-w256__r1: done in 67s, produced 583516, lost 0, dup 0 (unexplained 0), p99 129.66 ms
+00:38:17 cell kafka__ceiling-w256__r1: starting
+00:39:30 cell kafka__ceiling-w256__r1: done in 72s, produced 507995, lost 0, dup 0 (unexplained 0), p99 37.76 ms
+00:39:30 cell pg18__kill__r1: starting
+00:39:51   SIGKILL w1
+00:40:11   SIGKILL w2
+00:40:44 cell pg18__kill__r1: done in 73s, produced 5999, lost 0, dup 0 (unexplained 0), p99 216.06 ms
+00:40:44 cell pg19__kill__r1: starting
+00:41:05   SIGKILL w1
+00:41:25   SIGKILL w2
+00:41:57 cell pg19__kill__r1: done in 73s, produced 5999, lost 0, dup 0 (unexplained 0), p99 216.6 ms
+00:41:57 cell redis__kill__r1: starting
+00:42:19   SIGKILL w1
+00:42:39   SIGKILL w2
+00:43:13 cell redis__kill__r1: done in 75s, produced 5999, lost 0, dup 0 (unexplained 0), p99 200.34 ms
+00:43:13 cell kafka__kill__r1: starting
+00:43:40   SIGKILL w1
+00:44:00   SIGKILL w2
+00:45:44 cell kafka__kill__r1: done in 151s, produced 5999, lost 0, dup 116 (unexplained 0), p99 97891.83 ms
+00:45:44 cell pg18-tx__kill__r1: starting
+00:46:05   SIGKILL w1
+00:46:25   SIGKILL w2
+00:46:47 cell pg18-tx__kill__r1: done in 63s, produced 5999, lost 0, dup 0 (unexplained 0), p99 212.17 ms
+00:46:47 cell pg18-draft__kill__r1: starting
+00:47:08   SIGKILL w1
+00:47:28   SIGKILL w2
+00:49:21 cell pg18-draft__kill__r1: done in 154s, produced 5999, lost 4, dup 0 (unexplained 0), p99 213.32 ms
+00:49:21 cell redis-default__crash__r1: starting
+00:49:42   crashing broker
+00:49:43   broker back after 235 ms
+00:51:56 cell redis-default__crash__r1: done in 154s, produced 5999, lost 3996, dup 0 (unexplained 0), p99 199.21 ms
+00:51:56 matrix finished

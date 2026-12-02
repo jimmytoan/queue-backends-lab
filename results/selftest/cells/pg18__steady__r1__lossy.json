@@ -7,15 +7,15 @@
  "rep": 1,
  "scale": "pilot",
  "fault": "lossy",
- "at": "2026-12-01T17:26:28.444Z",
+ "at": "2026-12-02T00:27:34.918Z",
  "ok": false,
  "timedOut": true,
  "stall": {
-  "maxLoopGapMs": 222,
+  "maxLoopGapMs": 110,
   "wallSkewMs": -1,
   "suspect": false
  },
- "wallSec": 104,
+ "wallSec": 103,
  "config": {
   "work": "fast",
   "procs": 4,
@@ -30,9 +30,9 @@
   ]
  },
  "timeline": {
-  "setupMs": 829,
-  "workersStartMs": 249,
-  "producerToDrainedMs": 90291
+  "setupMs": 797,
+  "workersStartMs": 201,
+  "producerToDrainedMs": 90447
  },
  "audit": {
   "produced": 1999,
@@ -78,12 +78,12 @@
   "failures": [],
   "latencyMs": {
    "n": 1979,
-   "mean": 22.39,
-   "p50": 16.95,
-   "p90": 47.63,
-   "p99": 83.81,
-   "p999": 96.55,
-   "max": 96.61
+   "mean": 25.73,
+   "p50": 20,
+   "p90": 55.15,
+   "p99": 90.19,
+   "p999": 101.18,
+   "max": 101.49
   },
   "clean": false,
   "selfTest": {
@@ -98,43 +98,43 @@
     "sec": 10,
     "enqueuedPerSec": 200,
     "behind": 1,
-    "completedPerSec": 198,
-    "enqP50": 0.38,
-    "enqP99": 1.5,
-    "e2eP50": 16.95,
-    "e2eP99": 83.81,
-    "e2eMax": 96.61
+    "completedPerSec": 197,
+    "enqP50": 0.59,
+    "enqP99": 1.51,
+    "e2eP50": 20,
+    "e2eP99": 90.19,
+    "e2eMax": 101.49
    }
   ],
   "enqueueErrors": 0
  },
  "resources": {
   "producer": {
-   "cpuPctMean": 7.64,
-   "cpuPctP90": 7.88,
-   "cpuPctMax": 7.88,
-   "memMiBMax": 19.89,
+   "cpuPctMean": 8.53,
+   "cpuPctP90": 9.15,
+   "cpuPctMax": 9.15,
+   "memMiBMax": 20.91,
    "samples": 2
   },
   "workers": {
-   "cpuPctMean": 4.16,
-   "cpuPctP90": 7.19,
-   "cpuPctMax": 10.83,
-   "memMiBMax": 83.43,
-   "samples": 29
+   "cpuPctMean": 5.39,
+   "cpuPctP90": 6.16,
+   "cpuPctMax": 17.01,
+   "memMiBMax": 80.49,
+   "samples": 25
   },
   "broker": {
-   "cpuPctMean": 4.47,
-   "cpuPctP90": 6.39,
-   "cpuPctMax": 13.2,
-   "memMiBMax": 98.17,
-   "samples": 29
+   "cpuPctMean": 6.97,
+   "cpuPctP90": 7.88,
+   "cpuPctMax": 18.05,
+   "memMiBMax": 95.07,
+   "samples": 25
   }
  },
  "disk": {
   "start": 40228,
-  "peak": 40964,
-  "end": 40828
+  "peak": 41028,
+  "end": 40836
  },
  "queueEnd": {
   "queued": 0,
@@ -145,32 +145,27 @@
  "notes": [],
  "host": {
   "before": {
-   "at": "2026-12-01T17:24:44.866Z",
+   "at": "2026-12-02T00:25:51.470Z",
    "loadavg": [
-    3.62,
-    3.8,
-    4.22
+    2.05,
+    1.62,
+    1.35
    ],
    "otherContainers": [
-    "soaklab-app-tanstack",
-    "soaklab-upstream",
-    "soaklab-pg",
+    "rustport-api-py-1",
     "rustport-cache-1",
     "rustport-db-1"
    ]
   },
   "after": {
-   "at": "2026-12-01T17:26:28.472Z",
+   "at": "2026-12-02T00:27:34.941Z",
    "loadavg": [
-    7.15,
-    4.85,
-    4.57
+    2.4,
+    1.88,
+    1.48
    ],
    "otherContainers": [
-    "feedsion-export-e1766bec0ffc4905",
-    "soaklab-app-tanstack",
-    "soaklab-upstream",
-    "soaklab-pg",
+    "rustport-api-py-1",
     "rustport-cache-1",
     "rustport-db-1"
    ]
@@ -180,62 +175,62 @@
   {
    "sec": 0,
    "n": 197,
-   "p50": 12.28,
-   "p99": 68.65
+   "p50": 22.78,
+   "p99": 97.55
   },
   {
    "sec": 1,
    "n": 198,
-   "p50": 14.87,
-   "p99": 84.9
+   "p50": 21.66,
+   "p99": 83.25
   },
   {
    "sec": 2,
    "n": 198,
-   "p50": 21.41,
-   "p99": 83.46
+   "p50": 17.34,
+   "p99": 92.16
   },
   {
    "sec": 3,
    "n": 198,
-   "p50": 24.99,
-   "p99": 96.55
+   "p50": 16.6,
+   "p99": 75.22
   },
   {
    "sec": 4,
    "n": 198,
-   "p50": 20.31,
-   "p99": 80.62
+   "p50": 19.85,
+   "p99": 89.11
   },
   {
    "sec": 5,
    "n": 198,
-   "p50": 19.81,
-   "p99": 87.11
+   "p50": 19.48,
+   "p99": 89.16
   },
   {
    "sec": 6,
    "n": 198,
-   "p50": 14.64,
-   "p99": 69.17
+   "p50": 21.23,
+   "p99": 77.34
   },
   {
    "sec": 7,
    "n": 198,
-   "p50": 12.32,
-   "p99": 68.63
+   "p50": 24.34,
+   "p99": 95.41
   },
   {
    "sec": 8,
    "n": 198,
-   "p50": 18.05,
-   "p99": 86.24
+   "p50": 19.06,
+   "p99": 74.59
   },
   {
    "sec": 9,
    "n": 198,
-   "p50": 20.12,
-   "p99": 87.99
+   "p50": 17.97,
+   "p99": 91.28
   }
  ]
 }

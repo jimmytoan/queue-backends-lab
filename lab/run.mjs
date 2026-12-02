@@ -4,10 +4,10 @@ import { runCell } from './scenario.mjs';
 import { appendJsonl, readJsonl, save, environment, log, cleanAll, acquireLoadLock } from './util.mjs';
 
 const CORE = ['pg18', 'pg19', 'redis', 'kafka'];
-const ALL_SCEN = ['steady', 'burst', 'slow', 'drain-w1', 'drain-w4', 'drain-w16', 'drain-w64', 'ceiling', 'kill', 'crash', 'restart'];
+const ALL_SCEN = ['steady', 'burst', 'slow', 'drain-w1', 'drain-w4', 'drain-w16', 'drain-w64', 'ceiling', 'ceiling-w256', 'kill', 'crash', 'restart'];
 /** Which contestant runs which scenario. Variants run only where they could change the answer. */
 export const MATRIX = {
-    pg18: ALL_SCEN, pg19: ALL_SCEN, redis: ALL_SCEN, kafka: ALL_SCEN,
+    pg18: ALL_SCEN, pg19: ALL_SCEN.filter(s => s !== 'ceiling-w256'), redis: ALL_SCEN, kafka: ALL_SCEN,
     'pg18-tx': ['steady', 'slow', 'drain-w16', 'ceiling', 'kill', 'crash'],
     'pg18-notify': ['steady', 'burst', 'ceiling'],
     'pg18-draft': ['kill'],

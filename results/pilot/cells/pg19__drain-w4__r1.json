@@ -1,0 +1,152 @@
+{
+ "cell": "pg19__drain-w4__r1",
+ "runDir": "pilot",
+ "contestant": "pg19",
+ "label": "PostgreSQL 19.0, SKIP LOCKED, lease, 100 ms poll",
+ "scenario": "drain-w4",
+ "rep": 1,
+ "scale": "pilot",
+ "fault": null,
+ "at": "2026-12-02T00:32:35.993Z",
+ "ok": true,
+ "timedOut": false,
+ "stall": {
+  "maxLoopGapMs": 275,
+  "wallSkewMs": 0,
+  "suspect": false
+ },
+ "wallSec": 12,
+ "config": {
+  "work": "none",
+  "procs": 4,
+  "concurrency": 1,
+  "workers": 4,
+  "preload": 50000
+ },
+ "timeline": {
+  "setupMs": 809,
+  "workersStartMs": 180,
+  "producerToDrainedMs": 8133
+ },
+ "audit": {
+  "produced": 50000,
+  "failedEnqueue": 0,
+  "completed": 50000,
+  "lost": 0,
+  "lostIds": [],
+  "wrongResult": 0,
+  "wrongIds": [],
+  "phantom": 0,
+  "enqueuedDespiteError": 0,
+  "duplicates": {
+   "jobs": 0,
+   "extraExecutions": 0,
+   "failure": 0,
+   "timeout": 0,
+   "unexplained": 0,
+   "unexplainedIds": []
+  },
+  "redeliveredJobs": 0,
+  "extraDeliveries": 0,
+  "failures": [],
+  "latencyMs": {
+   "n": 50000,
+   "mean": 4634.26,
+   "p50": 4640.58,
+   "p90": 7201.4,
+   "p99": 7809.54,
+   "p999": 7874.8,
+   "max": 7882.16
+  },
+  "clean": true,
+  "selfTest": {
+   "dropped": 0,
+   "forcedDup": 0
+  }
+ },
+ "throughput": {
+  "bulkEnqueuePerSec": 52409,
+  "drainPerSec": 6699,
+  "drainSec": 7.5,
+  "drainFromWorkerStartSec": 7.6
+ },
+ "resources": {
+  "workers": {
+   "cpuPctMean": 48.6,
+   "cpuPctP90": 62.67,
+   "cpuPctMax": 62.67,
+   "memMiBMax": 142.15,
+   "samples": 2
+  },
+  "broker": {
+   "cpuPctMean": 78.74,
+   "cpuPctP90": 97.57,
+   "cpuPctMax": 97.57,
+   "memMiBMax": 101.5,
+   "samples": 2
+  }
+ },
+ "disk": {
+  "start": 40204,
+  "afterPreload": 72956,
+  "queueAfterPreload": {
+   "queued": 50000,
+   "queueBytes": 16793600
+  },
+  "peak": 73108,
+  "end": 130916
+ },
+ "queueEnd": {
+  "queued": 0,
+  "queueBytes": 18087936
+ },
+ "preloadQueue": {
+  "queued": 50000,
+  "queueBytes": 16793600
+ },
+ "workerErrors": 0,
+ "lastErrors": [],
+ "notes": [],
+ "host": {
+  "before": {
+   "at": "2026-12-02T00:32:23.600Z",
+   "loadavg": [
+    2.83,
+    2.46,
+    1.85
+   ],
+   "otherContainers": [
+    "rustport-api-py-1",
+    "rustport-cache-1",
+    "rustport-db-1"
+   ]
+  },
+  "after": {
+   "at": "2026-12-02T00:32:36.008Z",
+   "loadavg": [
+    2.92,
+    2.49,
+    1.87
+   ],
+   "otherContainers": [
+    "rustport-api-py-1",
+    "rustport-cache-1",
+    "rustport-db-1"
+   ]
+  }
+ },
+ "series": [
+  {
+   "sec": -2,
+   "n": 16000,
+   "p50": 2484.82,
+   "p99": 3484.05
+  },
+  {
+   "sec": -1,
+   "n": 34000,
+   "p50": 5664.46,
+   "p99": 7832.59
+  }
+ ]
+}

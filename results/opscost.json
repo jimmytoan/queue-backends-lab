@@ -2,7 +2,7 @@
  "postgres": {
   "containers": 1,
   "configLines": 8,
-  "queueCodeLines": 85,
+  "queueCodeLines": 89,
   "clientLibraries": [
    "pg"
   ],

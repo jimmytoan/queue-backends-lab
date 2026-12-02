@@ -21,6 +21,8 @@ export function scenarios(scale = 'pilot') {
         'drain-w1': drain(1), 'drain-w4': drain(4), 'drain-w16': drain(16), 'drain-w64': drain(64),
         ceiling: { work: 'none', procs: 4, conc: 16, maxInFlight: 1024, producerConns: 64,
             schedule: [500, 1000, 2000, 4000, 8000, 16000, 32000].map(rate => ({ rate, sec: s.stepSec })) },
+        'ceiling-w256': { work: 'none', procs: 8, conc: 32, maxInFlight: 2048, producerConns: 64,
+            schedule: [2000, 4000, 8000, 16000, 32000, 64000].map(rate => ({ rate, sec: s.stepSec })) },
         kill: { work: 'medium', procs: 4, conc: 4, schedule: [{ rate: 100, sec: 60 }], kills: [{ atSec: 20, proc: 0 }, { atSec: 40, proc: 1 }] },
         crash: { work: 'medium', procs: 4, conc: 4, schedule: [{ rate: 100, sec: 60 }], crashAtSec: 20 },
         restart: { work: 'medium', procs: 4, conc: 4, schedule: [{ rate: 100, sec: 60 }], crashAtSec: 20, graceful: true },
@@ -183,8 +185,11 @@ export async function runCell({ runDir, contestant, scenario, rep = 1, scale = '
     const throughput = {};
     if (sc.preload) {
         throughput.bulkEnqueuePerSec = Math.round(preload.rate);
-        throughput.drainPerSec = Math.round(results.length / ((doneTimes[doneTimes.length - 1] - workersReadyMs) / 1000));
-        throughput.drainSec = Math.round((doneTimes[doneTimes.length - 1] - workersReadyMs) / 100) / 10;
+        // First to last completion, so worker start-up and Kafka group joins are not counted.
+        const span = doneTimes[doneTimes.length - 1] - doneTimes[0];
+        throughput.drainPerSec = Math.round(results.length / (span / 1000));
+        throughput.drainSec = Math.round(span / 100) / 10;
+        throughput.drainFromWorkerStartSec = Math.round((doneTimes[doneTimes.length - 1] - tw) / 100) / 10;
     }
     if (producerSummary) {
         throughput.steps = producerSummary.steps.map(s => {

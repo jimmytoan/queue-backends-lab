@@ -1,0 +1,180 @@
+{
+ "cell": "redis__drain-w4__r1",
+ "runDir": "pilot",
+ "contestant": "redis",
+ "label": "Redis 8.12.0 streams, AOF everysec",
+ "scenario": "drain-w4",
+ "rep": 1,
+ "scale": "pilot",
+ "fault": null,
+ "at": "2026-12-02T00:32:47.818Z",
+ "ok": true,
+ "timedOut": false,
+ "stall": {
+  "maxLoopGapMs": 910,
+  "wallSkewMs": 0,
+  "suspect": false
+ },
+ "wallSec": 12,
+ "config": {
+  "work": "none",
+  "procs": 4,
+  "concurrency": 1,
+  "workers": 4,
+  "preload": 50000
+ },
+ "timeline": {
+  "setupMs": 971,
+  "workersStartMs": 327,
+  "producerToDrainedMs": 6104
+ },
+ "audit": {
+  "produced": 50000,
+  "failedEnqueue": 0,
+  "completed": 50000,
+  "lost": 0,
+  "lostIds": [],
+  "wrongResult": 0,
+  "wrongIds": [],
+  "phantom": 0,
+  "enqueuedDespiteError": 0,
+  "duplicates": {
+   "jobs": 0,
+   "extraExecutions": 0,
+   "failure": 0,
+   "timeout": 0,
+   "unexplained": 0,
+   "unexplainedIds": []
+  },
+  "redeliveredJobs": 0,
+  "extraDeliveries": 0,
+  "failures": [],
+  "latencyMs": {
+   "n": 50000,
+   "mean": 3824.67,
+   "p50": 3845.18,
+   "p90": 5535.31,
+   "p99": 5913.07,
+   "p999": 5959.03,
+   "max": 5964.02
+  },
+  "clean": true,
+  "selfTest": {
+   "dropped": 0,
+   "forcedDup": 0
+  }
+ },
+ "throughput": {
+  "bulkEnqueuePerSec": 49727,
+  "drainPerSec": 9132,
+  "drainSec": 5.5,
+  "drainFromWorkerStartSec": 5.8
+ },
+ "resources": {
+  "workers": {
+   "cpuPctMean": 110.4,
+   "cpuPctP90": 110.4,
+   "cpuPctMax": 110.4,
+   "memMiBMax": 431.9,
+   "samples": 1
+  },
+  "broker": {
+   "cpuPctMean": 28.99,
+   "cpuPctP90": 28.99,
+   "cpuPctMax": 28.99,
+   "memMiBMax": 22.25,
+   "samples": 1
+  },
+  "appdb": {
+   "cpuPctMean": 54.26,
+   "cpuPctP90": 54.26,
+   "cpuPctMax": 54.26,
+   "memMiBMax": 68.92,
+   "samples": 1
+  }
+ },
+ "disk": {
+  "start": 20,
+  "afterPreload": 12224,
+  "queueAfterPreload": {
+   "queued": 50000,
+   "pending": 0,
+   "queueBytes": 10034435
+  },
+  "peak": 12280,
+  "end": 31936,
+  "appdbEnd": 63996
+ },
+ "queueEnd": {
+  "queued": 0,
+  "pending": 0,
+  "queueBytes": 1215
+ },
+ "preloadQueue": {
+  "queued": 50000,
+  "pending": 0,
+  "queueBytes": 10034435
+ },
+ "workerErrors": 0,
+ "lastErrors": [],
+ "notes": [
+  {
+   "type": "note",
+   "ackCommand": "XACKDEL"
+  },
+  {
+   "type": "note",
+   "ackCommand": "XACKDEL"
+  },
+  {
+   "type": "note",
+   "ackCommand": "XACKDEL"
+  },
+  {
+   "type": "note",
+   "ackCommand": "XACKDEL"
+  }
+ ],
+ "host": {
+  "before": {
+   "at": "2026-12-02T00:32:36.233Z",
+   "loadavg": [
+    2.92,
+    2.49,
+    1.87
+   ],
+   "otherContainers": [
+    "rustport-api-py-1",
+    "rustport-cache-1",
+    "rustport-db-1"
+   ]
+  },
+  "after": {
+   "at": "2026-12-02T00:32:47.830Z",
+   "loadavg": [
+    3.08,
+    2.54,
+    1.9
+   ],
+   "otherContainers": [
+    "rustport-api-py-1",
+    "rustport-cache-1",
+    "rustport-db-1"
+   ]
+  }
+ },
+ "series": [
+  {
+   "sec": -2,
+   "n": 24000,
+   "p50": 2721.77,
+   "p99": 3740.51
+  },
+  {
+   "sec": -1,
+   "n": 26000,
+   "p50": 4860.15,
+   "p99": 5937.07
+  }
+ ]
+}
