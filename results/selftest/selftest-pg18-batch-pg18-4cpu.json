@@ -1,0 +1,97 @@
+{
+ "at": "2026-12-09T17:04:56.458Z",
+ "passed": 18,
+ "total": 18,
+ "checks": [
+  {
+   "name": "A1 lost jobs found exactly",
+   "ok": true,
+   "detail": "lost=7,8"
+  },
+  {
+   "name": "A2 wrong result found",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A3 phantom result found",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A4 duplicate with no failure is unexplained",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A5 late redelivery classified as timeout",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A6 job in flight on killed worker counted and redelivered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A7 audit not clean",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A8 duplicate across a failure is explained",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B pg18-batch correct worker: every job done once, audit clean",
+   "ok": true,
+   "detail": "produced=1999 completed=1999 dup=0"
+  },
+  {
+   "name": "B pg18-batch lossy worker caught job by job",
+   "ok": true,
+   "detail": "dropped=20 lost=20"
+  },
+  {
+   "name": "B pg18-batch duplicating worker caught as unexplained",
+   "ok": true,
+   "detail": "forced=20 unexplained=20"
+  },
+  {
+   "name": "B pg18-batch corrupting worker caught",
+   "ok": true,
+   "detail": "wrong=20"
+  },
+  {
+   "name": "B pg18-batch SIGKILL mid-job: nothing lost, extra executions explained",
+   "ok": true,
+   "detail": "inflight=3 redelivered p50=29996.63 ms dupJobs=0"
+  },
+  {
+   "name": "B pg18-4cpu correct worker: every job done once, audit clean",
+   "ok": true,
+   "detail": "produced=1999 completed=1999 dup=0"
+  },
+  {
+   "name": "B pg18-4cpu lossy worker caught job by job",
+   "ok": true,
+   "detail": "dropped=20 lost=20"
+  },
+  {
+   "name": "B pg18-4cpu duplicating worker caught as unexplained",
+   "ok": true,
+   "detail": "forced=20 unexplained=20"
+  },
+  {
+   "name": "B pg18-4cpu corrupting worker caught",
+   "ok": true,
+   "detail": "wrong=20"
+  },
+  {
+   "name": "B pg18-4cpu SIGKILL mid-job: nothing lost, extra executions explained",
+   "ok": true,
+   "detail": "inflight=1 redelivered p50=29927.97 ms dupJobs=0"
+  }
+ ]
+}

@@ -14,6 +14,8 @@ export const CONTESTANTS = {
     pg19: { kind: 'pg', image: IMAGES.pg19, variant: { mode: 'lease', wake: 'poll' }, label: 'PostgreSQL 19.0, SKIP LOCKED, lease, 100 ms poll' },
     'pg18-tx': { kind: 'pg', image: IMAGES.pg18, variant: { mode: 'tx', wake: 'poll' }, label: 'PostgreSQL 18.7, SKIP LOCKED, lock held for the whole job' },
     'pg18-draft': { kind: 'pg', image: IMAGES.pg18, variant: { mode: 'draft', wake: 'poll' }, label: "PostgreSQL 18.7, the blog draft's claim (status running, no timeout)" },
+    'pg18-4cpu': { kind: 'pg', image: IMAGES.pg18, limits: { cpus: '4', memory: '4g' }, variant: { mode: 'lease', wake: 'poll' }, label: 'PostgreSQL 18.7, as pg18 but 4 CPUs / 4 GB (same total CPU as broker + app DB)' },
+    'pg18-batch': { kind: 'pg', image: IMAGES.pg18, variant: { mode: 'lease', wake: 'poll', batch: 10 }, label: 'PostgreSQL 18.7, as pg18 but claims up to 10 jobs per query' },
     'pg18-notify': { kind: 'pg', image: IMAGES.pg18, variant: { mode: 'lease', wake: 'notify' }, label: 'PostgreSQL 18.7, SKIP LOCKED, lease, LISTEN/NOTIFY wake-up' },
     redis: { kind: 'redis', image: IMAGES.redis, conf: 'redis.conf', bin: 'redis-server', label: 'Redis 8.12.0 streams, AOF everysec' },
     'redis-default': { kind: 'redis', image: IMAGES.redis, conf: 'redis-default.conf', bin: 'redis-server', label: 'Redis 8.12.0 streams, image defaults (no AOF)' },
@@ -31,8 +33,8 @@ create table if not exists executions (job_id bigint not null, worker text not n
 
 const hostPgUrl = port => `postgres://postgres:${PASSWORD}@127.0.0.1:${port}/postgres`;
 
-function startPg(name, image, port) {
-    docker(['run', '-d', '--name', name, '--network', NET, '--cpus', LIMITS.cpus, '--memory', LIMITS.memory, '--shm-size', '1g',
+function startPg(name, image, port, limits = LIMITS) {
+    docker(['run', '-d', '--name', name, '--network', NET, '--cpus', limits.cpus, '--memory', limits.memory, '--shm-size', '1g',
         '-p', `127.0.0.1:${port}:5432`, '-e', `POSTGRES_PASSWORD=${PASSWORD}`, '-v', `${name}-data:/var/lib/postgresql`,
         image, 'postgres', ...PG_ARGS.flatMap(a => ['-c', a])]);
 }
@@ -77,7 +79,7 @@ export async function hostResultsClient(c) {
 export async function startStack(c) {
     ensureNet();
     const sinceIso = new Date(Date.now() - 1000).toISOString();
-    if (c.kind === 'pg') startPg('qlab-broker', c.image, PORTS.broker);
+    if (c.kind === 'pg') startPg('qlab-broker', c.image, PORTS.broker, c.limits || LIMITS);
     else {
         startPg('qlab-appdb', IMAGES.pg18, PORTS.appdb);
         if (c.kind === 'redis') {

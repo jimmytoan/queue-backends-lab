@@ -28,6 +28,10 @@ const CLAIM_LEASE = `update jobs set run_at = now() + interval '${LEASE_SECONDS}
 const CLAIM_DRAFT = `update jobs set run_at = 'infinity', attempts = attempts + 1
   where id = (select id from jobs where run_at <= now() order by run_at limit 1 for update skip locked)
   returning id, payload`;
+// Batch lease: one query claims up to n jobs (a common production setting).
+const claimBatch = n => `update jobs set run_at = now() + interval '${LEASE_SECONDS} seconds', attempts = attempts + 1
+  where id in (select id from jobs where run_at <= now() order by run_at limit ${Number(n)} for update skip locked)
+  returning id, payload`;
 const CLAIM_TX = `select id, payload from jobs where run_at <= now() order by run_at limit 1 for update skip locked`;
 
 export async function producer(cfg) {
@@ -75,11 +79,13 @@ export async function consumers(cfg, ctx) {
             ctx.done(payload);
             return true;
         }
-        const r = await c.query(cfg.variant.mode === 'draft' ? CLAIM_DRAFT : CLAIM_LEASE);
+        const r = await c.query(cfg.variant.mode === 'draft' ? CLAIM_DRAFT : cfg.variant.batch ? claimBatch(cfg.variant.batch) : CLAIM_LEASE);
         if (!r.rowCount) return false;
-        const { id, payload } = r.rows[0];
-        await ctx.handle(payload, (text, values) => c.query(text, values), { deleteId: id });
-        ctx.done(payload);
+        // A batch is leased together; each job is still completed (result + delete) on its own.
+        for (const { id, payload } of r.rows) {
+            await ctx.handle(payload, (text, values) => c.query(text, values), { deleteId: id });
+            ctx.done(payload);
+        }
         return true;
     }
     async function loop() {

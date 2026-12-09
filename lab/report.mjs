@@ -5,7 +5,7 @@ import { readJsonl, save, median } from './util.mjs';
 const runDir = process.argv[2] || 'pilot';
 const runs = readJsonl(runDir, 'runs.jsonl').filter(r => r.ok);
 const errors = readJsonl(runDir, 'errors.jsonl');
-const ORDER = ['pg18', 'pg19', 'pg18-tx', 'pg18-notify', 'pg18-draft', 'redis', 'valkey', 'redis-default', 'kafka'];
+const ORDER = ['pg18', 'pg19', 'pg18-4cpu', 'pg18-batch', 'pg18-tx', 'pg18-notify', 'pg18-draft', 'redis', 'valkey', 'redis-default', 'kafka'];
 const by = (s) => ORDER.map(c => [c, runs.filter(r => r.contestant === c && r.scenario === s)]).filter(([, rs]) => rs.length);
 const med = (rs, f) => { const v = rs.map(f).filter(x => x != null && !Number.isNaN(x)); return v.length ? median(v) : null; };
 const fmt = x => x == null ? '–' : typeof x === 'number' ? (Math.abs(x) >= 100 ? Math.round(x).toLocaleString('en-GB') : String(Math.round(x * 10) / 10)) : String(x);
@@ -48,7 +48,7 @@ out.push('');
 
 out.push('## Ceiling (work = 0 ms, 64 workers, steps of rising offered load)', '');
 out.push('A step is sustained when enqueued and completed rates are both at least 95% of offered and e2e p99 is under 1 s.', '');
-for (const sc of ['ceiling', 'ceiling-w256']) for (const [c, rs] of by(sc)) {
+for (const sc of ['ceiling', 'ceiling-w256', 'ceiling-p2']) for (const [c, rs] of by(sc)) {
     const r = rs[0];
     const sustained = r.throughput.steps.filter(x => x.enqueuedPerSec >= 0.95 * x.offered && x.completedPerSec >= 0.95 * x.offered && (x.e2eP99 ?? Infinity) < 1000);
     out.push(`**${c}, ${sc}**${n(rs)}: highest sustained step ${sustained.length ? sustained[sustained.length - 1].offered.toLocaleString('en-GB') + ' jobs/s' : 'none'}; broker CPU mean ${fmt(r.resources.broker?.cpuPctMean)}%, p90 ${fmt(r.resources.broker?.cpuPctP90)}%; workers CPU ${fmt(r.resources.workers?.cpuPctMean)}%; producer CPU ${fmt(r.resources.producer?.cpuPctMean)}%`, '');

@@ -51,7 +51,8 @@ const sameSet = (a, b) => a.length === b.length && new Set([...a, ...b]).size ==
 
 // ---------- Part B: real backends ----------
 const quick = process.argv.includes('--quick');
-const kinds = quick ? ['pg18'] : ['pg18', 'pg18-tx', 'redis', 'kafka'];
+const kindsArg = process.argv.find(a => a.startsWith('--kinds='))?.split('=')[1]?.split(',');
+const kinds = kindsArg || (quick ? ['pg18'] : ['pg18', 'pg18-tx', 'redis', 'kafka']);
 const light = { schedule: [{ rate: 200, sec: 10 }] };
 for (const k of kinds) {
     const run = (fault, extra = {}, scenario = 'steady') => runCell({ runDir: 'selftest', contestant: k, scenario, fault, overrides: { ...light, ...extra } });
@@ -85,6 +86,6 @@ for (const k of kinds) {
 }
 cleanAll();
 const failed = checks.filter(c => !c.ok);
-save('selftest', 'selftest.json', { at: new Date().toISOString(), passed: checks.length - failed.length, total: checks.length, checks });
+save('selftest', kindsArg ? `selftest-${kindsArg.join('-')}.json` : 'selftest.json', { at: new Date().toISOString(), passed: checks.length - failed.length, total: checks.length, checks });
 log(`${checks.length - failed.length}/${checks.length} checks pass`);
 process.exit(failed.length ? 1 : 0);

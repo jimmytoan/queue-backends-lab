@@ -23,6 +23,8 @@ export function scenarios(scale = 'pilot') {
             schedule: [500, 1000, 2000, 4000, 8000, 16000, 32000].map(rate => ({ rate, sec: s.stepSec })) },
         'ceiling-w256': { work: 'none', procs: 8, conc: 32, maxInFlight: 2048, producerConns: 64,
             schedule: [2000, 4000, 8000, 16000, 32000, 64000].map(rate => ({ rate, sec: s.stepSec })) },
+        'ceiling-p2': { work: 'none', procs: 8, conc: 32, producers: 2, maxInFlight: 1024, producerConns: 64,
+            schedule: [2000, 4000, 8000, 16000, 32000, 64000].map(rate => ({ rate, sec: s.stepSec })) },
         kill: { work: 'medium', procs: 4, conc: 4, schedule: [{ rate: 100, sec: 60 }], kills: [{ atSec: 20, proc: 0 }, { atSec: 40, proc: 1 }] },
         crash: { work: 'medium', procs: 4, conc: 4, schedule: [{ rate: 100, sec: 60 }], crashAtSec: 20 },
         restart: { work: 'medium', procs: 4, conc: 4, schedule: [{ rate: 100, sec: 60 }], crashAtSec: 20, graceful: true },
@@ -128,13 +130,18 @@ export async function runCell({ runDir, contestant, scenario, rep = 1, scale = '
     const events = [];
     let producerSummary = null;
     if (sc.schedule) {
-        let readyAt = null;
-        const prodDone = new Promise((resolve, reject) => {
-            const p = spawnClient('p1', 'producer.mjs', { ...base, name: 'p1', mode: 'stream', startId: 1, schedule: sc.schedule, maxInFlight: sc.maxInFlight || 256, producerConns: sc.producerConns || 32 }, ledgerDir,
-                m => { if (m.type === 'ready') readyAt = nowMs(); else if (m.type === 'summary') producerSummary = m; });
+        // One producer by default; `producers: n` splits the offered rate over n producer containers with
+        // disjoint job id ranges, to check whether the producer is what limits a ceiling.
+        const np = sc.producers || 1;
+        const ready = [], summaries = [];
+        const prodDone = Promise.all(Array.from({ length: np }, (_, i) => new Promise((resolve, reject) => {
+            const name = `p${i + 1}`;
+            const schedule = sc.schedule.map(x => ({ rate: x.rate / np, sec: x.sec }));
+            const p = spawnClient(name, 'producer.mjs', { ...base, name, mode: 'stream', startId: 1 + i * 1_000_000_000, schedule, maxInFlight: sc.maxInFlight || 256, producerConns: sc.producerConns || 32 }, ledgerDir,
+                m => { if (m.type === 'ready') ready.push(nowMs()); else if (m.type === 'summary') summaries.push(m); });
             p.exited.then(({ code, err }) => code === 0 ? resolve() : reject(new Error('producer failed: ' + err)));
-        });
-        while (readyAt == null) await sleep(20);
+        })));
+        while (ready.length < np) await sleep(20);
         const timers = [];
         for (const k of sc.kills || []) timers.push(sleep(k.atSec * 1000).then(async () => {
             const victim = [...workers.keys()][k.proc];
@@ -148,6 +155,17 @@ export async function runCell({ runDir, contestant, scenario, rep = 1, scale = '
             log(`  ${sc.graceful ? 'restarting' : 'crashing'} broker`); const ev = await crashBroker(c, { graceful: !!sc.graceful }); events.push(ev); log(`  broker back after ${Math.round(ev.endMs - ev.startMs)} ms`);
         }));
         await prodDone; await Promise.all(timers);
+        const pct99 = (a) => a.filter(x => x != null).reduce((m, x) => Math.max(m, x), null);
+        producerSummary = summaries.length === 1 ? summaries[0] : {
+            acked: summaries.reduce((a, s) => a + s.acked, 0), errors: summaries.reduce((a, s) => a + s.errors, 0),
+            steps: summaries[0].steps.map((_, k) => {
+                const ss = summaries.map(s => s.steps[k]);
+                return { rate: ss.reduce((a, x) => a + x.rate, 0), sec: ss[0].sec, sent: ss.reduce((a, x) => a + x.sent, 0), acked: ss.reduce((a, x) => a + x.acked, 0),
+                    behind: ss.reduce((a, x) => a + x.behind, 0), achieved: ss.reduce((a, x) => a + x.achieved, 0),
+                    enqP50: pct99(ss.map(x => x.enqP50)), enqP99: pct99(ss.map(x => x.enqP99)), // the worse producer
+                    startMs: Math.min(...ss.map(x => x.startMs)), endMs: Math.max(...ss.map(x => x.endMs)) };
+            }),
+        };
         target = producerSummary.acked;
     }
     const producerDoneMs = nowMs();
@@ -210,7 +228,7 @@ export async function runCell({ runDir, contestant, scenario, rep = 1, scale = '
     const record = {
         cell: cellId, runDir, contestant, label: c.label, scenario, rep, scale, fault, at: new Date().toISOString(),
         ok: !timedOut && !st.suspect, timedOut, stall: st, wallSec: Math.round((Date.now() - t0) / 1000),
-        config: { work: sc.work, procs: sc.procs, concurrency: sc.conc, workers: sc.procs * sc.conc, preload: sc.preload || 0, schedule: sc.schedule, kills: sc.kills, crashAtSec: sc.crashAtSec, graceful: sc.graceful },
+        config: { work: sc.work, procs: sc.procs, concurrency: sc.conc, workers: sc.procs * sc.conc, preload: sc.preload || 0, schedule: sc.schedule, producers: sc.producers || 1, kills: sc.kills, crashAtSec: sc.crashAtSec, graceful: sc.graceful },
         timeline: { ...timeline, producerToDrainedMs: Math.round(drainedMs - producerDoneMs) },
         audit: { ...auditSummary, selfTest: { dropped: selfTestMarkers.dropped, forcedDup: selfTestMarkers.forcedDup } },
         throughput, resources, disk, queueEnd, preloadQueue: disk.queueAfterPreload, workerErrors, lastErrors, notes, host: { before: host0, after: hostState() },
