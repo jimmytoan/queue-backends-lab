@@ -1,0 +1,287 @@
+{
+ "cell": "redis__drain-w64__r2",
+ "runDir": "full",
+ "contestant": "redis",
+ "label": "Redis 8.12.0 streams, AOF everysec",
+ "scenario": "drain-w64",
+ "rep": 2,
+ "scale": "full",
+ "fault": null,
+ "at": "2026-12-09T21:34:19.622Z",
+ "ok": true,
+ "timedOut": false,
+ "stall": {
+  "maxLoopGapMs": 489,
+  "wallSkewMs": -61,
+  "suspect": false
+ },
+ "wallSec": 90,
+ "config": {
+  "work": "none",
+  "procs": 4,
+  "concurrency": 16,
+  "workers": 64,
+  "preload": 1000000,
+  "producers": 1
+ },
+ "timeline": {
+  "setupMs": 1104,
+  "workersStartMs": 301,
+  "producerToDrainedMs": 61260
+ },
+ "audit": {
+  "produced": 1000000,
+  "failedEnqueue": 0,
+  "completed": 1000000,
+  "lost": 0,
+  "lostIds": [],
+  "wrongResult": 0,
+  "wrongIds": [],
+  "phantom": 0,
+  "enqueuedDespiteError": 0,
+  "duplicates": {
+   "jobs": 0,
+   "extraExecutions": 0,
+   "failure": 0,
+   "timeout": 0,
+   "unexplained": 0,
+   "unexplainedIds": []
+  },
+  "redeliveredJobs": 0,
+  "extraDeliveries": 0,
+  "failures": [],
+  "latencyMs": {
+   "n": 1000000,
+   "mean": 41010.95,
+   "p50": 40754.73,
+   "p90": 57422.43,
+   "p99": 61205.88,
+   "p999": 61569.02,
+   "max": 61617.41
+  },
+  "clean": true,
+  "selfTest": {
+   "dropped": 0,
+   "forcedDup": 0
+  }
+ },
+ "throughput": {
+  "bulkEnqueuePerSec": 49359,
+  "drainPerSec": 16345,
+  "drainSec": 61.2,
+  "drainFromWorkerStartSec": 61.4
+ },
+ "resources": {
+  "workers": {
+   "cpuPctMean": 163.88,
+   "cpuPctP90": 167.97,
+   "cpuPctMax": 169.69,
+   "memMiBMax": 546.8,
+   "samples": 26
+  },
+  "broker": {
+   "cpuPctMean": 31.32,
+   "cpuPctP90": 36.34,
+   "cpuPctMax": 44.96,
+   "memMiBMax": 213.8,
+   "samples": 26
+  },
+  "appdb": {
+   "cpuPctMean": 119.24,
+   "cpuPctP90": 122.17,
+   "cpuPctMax": 123.84,
+   "memMiBMax": 346.7,
+   "samples": 26
+  }
+ },
+ "disk": {
+  "start": 20,
+  "afterPreload": 123472,
+  "queueAfterPreload": {
+   "queued": 1000000,
+   "pending": 0,
+   "queueBytes": 201854625
+  },
+  "peak": 53240,
+  "end": 35668,
+  "appdbEnd": 519504
+ },
+ "queueEnd": {
+  "queued": 0,
+  "pending": 0,
+  "queueBytes": 9439
+ },
+ "preloadQueue": {
+  "queued": 1000000,
+  "pending": 0,
+  "queueBytes": 201854625
+ },
+ "workerErrors": 0,
+ "lastErrors": [],
+ "notes": [
+  {
+   "type": "note",
+   "ackCommand": "XACKDEL"
+  },
+  {
+   "type": "note",
+   "ackCommand": "XACKDEL"
+  },
+  {
+   "type": "note",
+   "ackCommand": "XACKDEL"
+  },
+  {
+   "type": "note",
+   "ackCommand": "XACKDEL"
+  }
+ ],
+ "host": {
+  "before": {
+   "at": "2026-12-09T21:32:49.811Z",
+   "loadavg": [
+    5.08,
+    5.1,
+    4.46
+   ],
+   "otherContainers": []
+  },
+  "after": {
+   "at": "2026-12-09T21:34:19.664Z",
+   "loadavg": [
+    6.72,
+    5.52,
+    4.68
+   ],
+   "otherContainers": []
+  }
+ },
+ "series": [
+  {
+   "sec": -21,
+   "n": 37000,
+   "p50": 21679.01,
+   "p99": 22373.35
+  },
+  {
+   "sec": -20,
+   "n": 51000,
+   "p50": 23374.43,
+   "p99": 24362.33
+  },
+  {
+   "sec": -19,
+   "n": 52000,
+   "p50": 25408.58,
+   "p99": 26492.64
+  },
+  {
+   "sec": -18,
+   "n": 51000,
+   "p50": 27546.66,
+   "p99": 28535.29
+  },
+  {
+   "sec": -17,
+   "n": 49000,
+   "p50": 29466.55,
+   "p99": 30394.38
+  },
+  {
+   "sec": -16,
+   "n": 49000,
+   "p50": 31357.03,
+   "p99": 32326.69
+  },
+  {
+   "sec": -15,
+   "n": 50000,
+   "p50": 33307.02,
+   "p99": 34342.05
+  },
+  {
+   "sec": -14,
+   "n": 52000,
+   "p50": 35401.8,
+   "p99": 36477.14
+  },
+  {
+   "sec": -13,
+   "n": 45000,
+   "p50": 37391.39,
+   "p99": 38235.8
+  },
+  {
+   "sec": -12,
+   "n": 47000,
+   "p50": 39103.22,
+   "p99": 40077.8
+  },
+  {
+   "sec": -11,
+   "n": 47000,
+   "p50": 41021.93,
+   "p99": 41988.75
+  },
+  {
+   "sec": -10,
+   "n": 48000,
+   "p50": 42957.78,
+   "p99": 43950.85
+  },
+  {
+   "sec": -9,
+   "n": 51000,
+   "p50": 45106.31,
+   "p99": 46164.42
+  },
+  {
+   "sec": -8,
+   "n": 49000,
+   "p50": 47233.73,
+   "p99": 48236.26
+  },
+  {
+   "sec": -7,
+   "n": 48000,
+   "p50": 49190.99,
+   "p99": 50182.42
+  },
+  {
+   "sec": -6,
+   "n": 49000,
+   "p50": 51200.58,
+   "p99": 52219.67
+  },
+  {
+   "sec": -5,
+   "n": 45000,
+   "p50": 53160.32,
+   "p99": 54039.16
+  },
+  {
+   "sec": -4,
+   "n": 52000,
+   "p50": 55147.74,
+   "p99": 56188.56
+  },
+  {
+   "sec": -3,
+   "n": 52000,
+   "p50": 57330.71,
+   "p99": 58456.07
+  },
+  {
+   "sec": -2,
+   "n": 52000,
+   "p50": 59546.8,
+   "p99": 60612.14
+  },
+  {
+   "sec": -1,
+   "n": 24000,
+   "p50": 61124.28,
+   "p99": 61603.79
+  }
+ ]
+}

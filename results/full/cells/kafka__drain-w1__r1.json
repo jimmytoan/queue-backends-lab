@@ -1,0 +1,274 @@
+{
+ "cell": "kafka__drain-w1__r1",
+ "runDir": "full",
+ "contestant": "kafka",
+ "label": "Kafka 4.4.0, one KRaft broker, 64 partitions",
+ "scenario": "drain-w1",
+ "rep": 1,
+ "scale": "full",
+ "fault": null,
+ "at": "2026-12-09T19:15:20.848Z",
+ "ok": true,
+ "timedOut": false,
+ "stall": {
+  "maxLoopGapMs": 994,
+  "wallSkewMs": -1,
+  "suspect": false
+ },
+ "wallSec": 194,
+ "config": {
+  "work": "none",
+  "procs": 1,
+  "concurrency": 1,
+  "workers": 1,
+  "preload": 1000000,
+  "producers": 1
+ },
+ "timeline": {
+  "setupMs": 2438,
+  "kafkaGroupStableMs": 982,
+  "workersStartMs": 1242,
+  "producerToDrainedMs": 162736
+ },
+ "audit": {
+  "produced": 1000000,
+  "failedEnqueue": 0,
+  "completed": 1000000,
+  "lost": 0,
+  "lostIds": [],
+  "wrongResult": 0,
+  "wrongIds": [],
+  "phantom": 0,
+  "enqueuedDespiteError": 0,
+  "duplicates": {
+   "jobs": 0,
+   "extraExecutions": 0,
+   "failure": 0,
+   "timeout": 0,
+   "unexplained": 0,
+   "unexplainedIds": []
+  },
+  "redeliveredJobs": 0,
+  "extraDeliveries": 0,
+  "failures": [],
+  "latencyMs": {
+   "n": 1000000,
+   "mean": 92348.37,
+   "p50": 92333.27,
+   "p90": 157440.49,
+   "p99": 173795.93,
+   "p999": 178666.01,
+   "max": 180536.96
+  },
+  "clean": true,
+  "selfTest": {
+   "dropped": 0,
+   "forcedDup": 0
+  }
+ },
+ "throughput": {
+  "bulkEnqueuePerSec": 47069,
+  "drainPerSec": 6142,
+  "drainSec": 162.8,
+  "drainFromWorkerStartSec": 163.1
+ },
+ "resources": {
+  "workers": {
+   "cpuPctMean": 20.75,
+   "cpuPctP90": 22.28,
+   "cpuPctMax": 26.56,
+   "memMiBMax": 312.7,
+   "samples": 72
+  },
+  "broker": {
+   "cpuPctMean": 0.85,
+   "cpuPctP90": 1.79,
+   "cpuPctMax": 4.97,
+   "memMiBMax": 1887.23,
+   "samples": 72
+  },
+  "appdb": {
+   "cpuPctMean": 24.36,
+   "cpuPctP90": 25.54,
+   "cpuPctMax": 37.97,
+   "memMiBMax": 228.9,
+   "samples": 72
+  }
+ },
+ "disk": {
+  "start": 812,
+  "afterPreload": 202104,
+  "queueAfterPreload": {
+   "queueBytes": 206901248,
+   "dataKb": 202104
+  },
+  "peak": 202712,
+  "end": 202764,
+  "appdbEnd": 542420
+ },
+ "queueEnd": {
+  "queueBytes": 206901248,
+  "dataKb": 202764
+ },
+ "preloadQueue": {
+  "queueBytes": 206901248,
+  "dataKb": 202104
+ },
+ "workerErrors": 0,
+ "lastErrors": [],
+ "notes": [],
+ "host": {
+  "before": {
+   "at": "2026-12-09T19:12:06.677Z",
+   "loadavg": [
+    2.3,
+    2.32,
+    2.32
+   ],
+   "otherContainers": []
+  },
+  "after": {
+   "at": "2026-12-09T19:15:20.882Z",
+   "loadavg": [
+    2.29,
+    2.28,
+    2.3
+   ],
+   "otherContainers": []
+  }
+ },
+ "series": [
+  {
+   "sec": -23,
+   "n": 16000,
+   "p50": 98337.21,
+   "p99": 179908.44
+  },
+  {
+   "sec": -22,
+   "n": 42000,
+   "p50": 99932.56,
+   "p99": 179076.84
+  },
+  {
+   "sec": -21,
+   "n": 48000,
+   "p50": 98949.39,
+   "p99": 178191.88
+  },
+  {
+   "sec": -20,
+   "n": 48000,
+   "p50": 96155.15,
+   "p99": 177320.31
+  },
+  {
+   "sec": -19,
+   "n": 48000,
+   "p50": 97210.12,
+   "p99": 176503.51
+  },
+  {
+   "sec": -18,
+   "n": 50000,
+   "p50": 96531.14,
+   "p99": 175632.45
+  },
+  {
+   "sec": -17,
+   "n": 48000,
+   "p50": 95500.59,
+   "p99": 174746.53
+  },
+  {
+   "sec": -16,
+   "n": 50000,
+   "p50": 94767.9,
+   "p99": 173900.01
+  },
+  {
+   "sec": -15,
+   "n": 48000,
+   "p50": 94396.16,
+   "p99": 174447.4
+  },
+  {
+   "sec": -14,
+   "n": 48000,
+   "p50": 93670.84,
+   "p99": 173790.27
+  },
+  {
+   "sec": -13,
+   "n": 50000,
+   "p50": 92775.73,
+   "p99": 172941.15
+  },
+  {
+   "sec": -12,
+   "n": 50000,
+   "p50": 91865.5,
+   "p99": 172071.81
+  },
+  {
+   "sec": -11,
+   "n": 48000,
+   "p50": 92780.05,
+   "p99": 171190.28
+  },
+  {
+   "sec": -10,
+   "n": 48000,
+   "p50": 91996.18,
+   "p99": 170281.49
+  },
+  {
+   "sec": -9,
+   "n": 50000,
+   "p50": 91150.09,
+   "p99": 169423.73
+  },
+  {
+   "sec": -8,
+   "n": 48000,
+   "p50": 90323.75,
+   "p99": 168557.37
+  },
+  {
+   "sec": -7,
+   "n": 50000,
+   "p50": 89452.98,
+   "p99": 167673.47
+  },
+  {
+   "sec": -6,
+   "n": 48000,
+   "p50": 86531.06,
+   "p99": 166722.15
+  },
+  {
+   "sec": -5,
+   "n": 50000,
+   "p50": 85787.41,
+   "p99": 165895.95
+  },
+  {
+   "sec": -4,
+   "n": 48000,
+   "p50": 84903.99,
+   "p99": 165052.86
+  },
+  {
+   "sec": -3,
+   "n": 50000,
+   "p50": 85921.98,
+   "p99": 164122.04
+  },
+  {
+   "sec": -2,
+   "n": 14000,
+   "p50": 85566.65,
+   "p99": 163659.03
+  }
+ ]
+}

@@ -1,0 +1,253 @@
+{
+ "cell": "pg18-4cpu__drain-w64__r3",
+ "runDir": "full",
+ "contestant": "pg18-4cpu",
+ "label": "PostgreSQL 18.7, as pg18 but 4 CPUs / 4 GB (same total CPU as broker + app DB)",
+ "scenario": "drain-w64",
+ "rep": 3,
+ "scale": "full",
+ "fault": null,
+ "at": "2026-12-09T23:08:58.892Z",
+ "ok": true,
+ "timedOut": false,
+ "stall": {
+  "maxLoopGapMs": 362,
+  "wallSkewMs": -7,
+  "suspect": false
+ },
+ "wallSec": 106,
+ "config": {
+  "work": "none",
+  "procs": 4,
+  "concurrency": 16,
+  "workers": 64,
+  "preload": 1000000,
+  "producers": 1
+ },
+ "timeline": {
+  "setupMs": 890,
+  "workersStartMs": 180,
+  "producerToDrainedMs": 80017
+ },
+ "audit": {
+  "produced": 1000000,
+  "failedEnqueue": 0,
+  "completed": 1000000,
+  "lost": 0,
+  "lostIds": [],
+  "wrongResult": 0,
+  "wrongIds": [],
+  "phantom": 0,
+  "enqueuedDespiteError": 0,
+  "duplicates": {
+   "jobs": 0,
+   "extraExecutions": 0,
+   "failure": 0,
+   "timeout": 0,
+   "unexplained": 0,
+   "unexplainedIds": []
+  },
+  "redeliveredJobs": 0,
+  "extraDeliveries": 0,
+  "failures": [],
+  "latencyMs": {
+   "n": 1000000,
+   "mean": 48400.91,
+   "p50": 48942.38,
+   "p90": 72654.92,
+   "p99": 79044.85,
+   "p999": 79794.98,
+   "max": 79911
+  },
+  "clean": true,
+  "selfTest": {
+   "dropped": 0,
+   "forcedDup": 0
+  }
+ },
+ "throughput": {
+  "bulkEnqueuePerSec": 54271,
+  "drainPerSec": 12636,
+  "drainSec": 79.1,
+  "drainFromWorkerStartSec": 79.3
+ },
+ "resources": {
+  "workers": {
+   "cpuPctMean": 123.02,
+   "cpuPctP90": 134.85,
+   "cpuPctMax": 139.1,
+   "memMiBMax": 235.16,
+   "samples": 39
+  },
+  "broker": {
+   "cpuPctMean": 377.33,
+   "cpuPctP90": 409.03,
+   "cpuPctMax": 410.44,
+   "memMiBMax": 803,
+   "samples": 39
+  }
+ },
+ "disk": {
+  "start": 40228,
+  "afterPreload": 825380,
+  "queueAfterPreload": {
+   "queued": 1000000,
+   "queueBytes": 334258176
+  },
+  "peak": 825548,
+  "end": 1990764
+ },
+ "queueEnd": {
+  "queued": 0,
+  "queueBytes": 361586688
+ },
+ "preloadQueue": {
+  "queued": 1000000,
+  "queueBytes": 334258176
+ },
+ "workerErrors": 0,
+ "lastErrors": [],
+ "notes": [],
+ "host": {
+  "before": {
+   "at": "2026-12-09T23:07:12.429Z",
+   "loadavg": [
+    4.71,
+    5.11,
+    4.4
+   ],
+   "otherContainers": []
+  },
+  "after": {
+   "at": "2026-12-09T23:08:58.932Z",
+   "loadavg": [
+    6.95,
+    5.64,
+    4.68
+   ],
+   "otherContainers": []
+  }
+ },
+ "series": [
+  {
+   "sec": -20,
+   "n": 10000,
+   "p50": 19523.98,
+   "p99": 19808.86
+  },
+  {
+   "sec": -19,
+   "n": 54000,
+   "p50": 21131.17,
+   "p99": 22423.7
+  },
+  {
+   "sec": -18,
+   "n": 54000,
+   "p50": 23802.88,
+   "p99": 25142.28
+  },
+  {
+   "sec": -17,
+   "n": 56000,
+   "p50": 26643.18,
+   "p99": 28096.52
+  },
+  {
+   "sec": -16,
+   "n": 52000,
+   "p50": 29514.95,
+   "p99": 30935.13
+  },
+  {
+   "sec": -15,
+   "n": 50000,
+   "p50": 32312.69,
+   "p99": 33710.55
+  },
+  {
+   "sec": -14,
+   "n": 54000,
+   "p50": 35345.97,
+   "p99": 36972.38
+  },
+  {
+   "sec": -13,
+   "n": 56000,
+   "p50": 38759.79,
+   "p99": 40553.96
+  },
+  {
+   "sec": -12,
+   "n": 56000,
+   "p50": 42593.45,
+   "p99": 44589.26
+  },
+  {
+   "sec": -11,
+   "n": 54000,
+   "p50": 46597.71,
+   "p99": 48584.88
+  },
+  {
+   "sec": -10,
+   "n": 52000,
+   "p50": 50753.36,
+   "p99": 52522
+  },
+  {
+   "sec": -9,
+   "n": 54000,
+   "p50": 53913.96,
+   "p99": 55331.44
+  },
+  {
+   "sec": -8,
+   "n": 56000,
+   "p50": 56854.56,
+   "p99": 58389.91
+  },
+  {
+   "sec": -7,
+   "n": 54000,
+   "p50": 59910.1,
+   "p99": 61375.95
+  },
+  {
+   "sec": -6,
+   "n": 56000,
+   "p50": 62957.74,
+   "p99": 64507
+  },
+  {
+   "sec": -5,
+   "n": 56000,
+   "p50": 66244.65,
+   "p99": 67884.88
+  },
+  {
+   "sec": -4,
+   "n": 56000,
+   "p50": 69616.53,
+   "p99": 71321.09
+  },
+  {
+   "sec": -3,
+   "n": 54000,
+   "p50": 73111.4,
+   "p99": 74974.64
+  },
+  {
+   "sec": -2,
+   "n": 56000,
+   "p50": 76981.52,
+   "p99": 79011.04
+  },
+  {
+   "sec": -1,
+   "n": 10000,
+   "p50": 79422.25,
+   "p99": 79869.83
+  }
+ ]
+}

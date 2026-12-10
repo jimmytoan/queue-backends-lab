@@ -1,6 +1,6 @@
 # Plan: full run, job queue backends (lab B8)
 
-Status: **cut-down full run approved 9 Dec 2026** (`node lab/run.mjs full --cutdown`: 153 cells, 3 repeats of ceiling, ceiling-w256, drain-w16, drain-w64, kill, crash; 1 of the rest). Each cell waits until the host's 1-minute load is under 8. Pilot findings: `results/pilot-report.md`.
+Status: **cut-down full run finished 10 Dec 2026** (153 cells, 17:38–00:25 UTC). Results: `RESULTS.md` and `results/full/SUMMARY.md`. Pilot findings: `results/pilot-report.md`.
 
 ## Question
 For a normal job queue, is PostgreSQL `FOR UPDATE SKIP LOCKED` enough, or do you need Redis streams or Kafka? Where does Postgres stop being enough, in jobs per second on this hardware?

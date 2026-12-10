@@ -1,0 +1,247 @@
+{
+ "cell": "pg18-4cpu__drain-w64__r2",
+ "runDir": "full",
+ "contestant": "pg18-4cpu",
+ "label": "PostgreSQL 18.7, as pg18 but 4 CPUs / 4 GB (same total CPU as broker + app DB)",
+ "scenario": "drain-w64",
+ "rep": 2,
+ "scale": "full",
+ "fault": null,
+ "at": "2026-12-09T21:37:40.112Z",
+ "ok": true,
+ "timedOut": false,
+ "stall": {
+  "maxLoopGapMs": 257,
+  "wallSkewMs": 1,
+  "suspect": false
+ },
+ "wallSec": 106,
+ "config": {
+  "work": "none",
+  "procs": 4,
+  "concurrency": 16,
+  "workers": 64,
+  "preload": 1000000,
+  "producers": 1
+ },
+ "timeline": {
+  "setupMs": 858,
+  "workersStartMs": 172,
+  "producerToDrainedMs": 79914
+ },
+ "audit": {
+  "produced": 1000000,
+  "failedEnqueue": 0,
+  "completed": 1000000,
+  "lost": 0,
+  "lostIds": [],
+  "wrongResult": 0,
+  "wrongIds": [],
+  "phantom": 0,
+  "enqueuedDespiteError": 0,
+  "duplicates": {
+   "jobs": 0,
+   "extraExecutions": 0,
+   "failure": 0,
+   "timeout": 0,
+   "unexplained": 0,
+   "unexplainedIds": []
+  },
+  "redeliveredJobs": 0,
+  "extraDeliveries": 0,
+  "failures": [],
+  "latencyMs": {
+   "n": 1000000,
+   "mean": 48053.73,
+   "p50": 48372.27,
+   "p90": 72527.96,
+   "p99": 79154.08,
+   "p999": 79819.97,
+   "max": 79922.38
+  },
+  "clean": true,
+  "selfTest": {
+   "dropped": 0,
+   "forcedDup": 0
+  }
+ },
+ "throughput": {
+  "bulkEnqueuePerSec": 54779,
+  "drainPerSec": 12627,
+  "drainSec": 79.2,
+  "drainFromWorkerStartSec": 79.3
+ },
+ "resources": {
+  "workers": {
+   "cpuPctMean": 122.15,
+   "cpuPctP90": 134.75,
+   "cpuPctMax": 136.17,
+   "memMiBMax": 233.14,
+   "samples": 39
+  },
+  "broker": {
+   "cpuPctMean": 377.45,
+   "cpuPctP90": 409.91,
+   "cpuPctMax": 418.27,
+   "memMiBMax": 803.1,
+   "samples": 39
+  }
+ },
+ "disk": {
+  "start": 40228,
+  "afterPreload": 825376,
+  "queueAfterPreload": {
+   "queued": 1000000,
+   "queueBytes": 334249984
+  },
+  "peak": 825552,
+  "end": 1991208
+ },
+ "queueEnd": {
+  "queued": 0,
+  "queueBytes": 362184704
+ },
+ "preloadQueue": {
+  "queued": 1000000,
+  "queueBytes": 334249984
+ },
+ "workerErrors": 0,
+ "lastErrors": [],
+ "notes": [],
+ "host": {
+  "before": {
+   "at": "2026-12-09T21:35:53.979Z",
+   "loadavg": [
+    4.96,
+    5.19,
+    4.63
+   ],
+   "otherContainers": []
+  },
+  "after": {
+   "at": "2026-12-09T21:37:40.157Z",
+   "loadavg": [
+    6.69,
+    5.68,
+    4.88
+   ],
+   "otherContainers": []
+  }
+ },
+ "series": [
+  {
+   "sec": -19,
+   "n": 54000,
+   "p50": 20462.86,
+   "p99": 21772.47
+  },
+  {
+   "sec": -18,
+   "n": 54000,
+   "p50": 23141.4,
+   "p99": 24460.23
+  },
+  {
+   "sec": -17,
+   "n": 54000,
+   "p50": 25889.64,
+   "p99": 27244.87
+  },
+  {
+   "sec": -16,
+   "n": 56000,
+   "p50": 28746.07,
+   "p99": 30235.51
+  },
+  {
+   "sec": -15,
+   "n": 54000,
+   "p50": 31682.93,
+   "p99": 33195.63
+  },
+  {
+   "sec": -14,
+   "n": 54000,
+   "p50": 34754.5,
+   "p99": 36301.07
+  },
+  {
+   "sec": -13,
+   "n": 54000,
+   "p50": 37941.11,
+   "p99": 39624.37
+  },
+  {
+   "sec": -12,
+   "n": 56000,
+   "p50": 41502.66,
+   "p99": 43531.02
+  },
+  {
+   "sec": -11,
+   "n": 56000,
+   "p50": 45612.98,
+   "p99": 47664.61
+  },
+  {
+   "sec": -10,
+   "n": 54000,
+   "p50": 49881.98,
+   "p99": 52017.87
+  },
+  {
+   "sec": -9,
+   "n": 56000,
+   "p50": 53557.86,
+   "p99": 54955.29
+  },
+  {
+   "sec": -8,
+   "n": 54000,
+   "p50": 56396.66,
+   "p99": 57799.49
+  },
+  {
+   "sec": -7,
+   "n": 54000,
+   "p50": 59297.98,
+   "p99": 60769.59
+  },
+  {
+   "sec": -6,
+   "n": 56000,
+   "p50": 62326.92,
+   "p99": 63871.01
+  },
+  {
+   "sec": -5,
+   "n": 56000,
+   "p50": 65602.23,
+   "p99": 67331.45
+  },
+  {
+   "sec": -4,
+   "n": 54000,
+   "p50": 69100.95,
+   "p99": 70777.94
+  },
+  {
+   "sec": -3,
+   "n": 56000,
+   "p50": 72796.29,
+   "p99": 74740.83
+  },
+  {
+   "sec": -2,
+   "n": 56000,
+   "p50": 76853.59,
+   "p99": 78951.93
+  },
+  {
+   "sec": -1,
+   "n": 12000,
+   "p50": 79456.63,
+   "p99": 79910.46
+  }
+ ]
+}
