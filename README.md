@@ -2,6 +2,8 @@
 
 **Question.** For a normal background-job queue, do you need Redis or Kafka, or is PostgreSQL `FOR UPDATE SKIP LOCKED` enough? And if Postgres stops being enough, at how many jobs per second on this hardware?
 
+**Write-up:** [I stopped auto-adding Redis in 2026 because PostgreSQL 18 moved the goalposts](https://jimmytoan.com/technology/stop-using-redis-postgresql-18), section "I measured it". The full answer with every table is in [RESULTS.md](RESULTS.md).
+
 Every backend runs the same job workload. Every job is checked against a ledger, so "no jobs lost" is shown job by job, not assumed.
 
 ## Contestants
